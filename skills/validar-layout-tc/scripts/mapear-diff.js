@@ -225,6 +225,14 @@ for (const [f, i] of info) {
   if (t) tplOf.set(f, t);
 }
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// domínio = pasta em src/app/pages/<domínio>; o resto é 'shared'. Dois componentes com o mesmo seletor em módulos
+// diferentes (ex.: vr-pesquisa-cadastro em compra e em crm): o uso vale para o do mesmo domínio de quem usa.
+const dominio = (f) => { const m = rel(f).match(/^src\/app\/pages\/([^/]+)\//); return m ? m[1] : 'shared'; };
+const declarantes = new Map();
+for (const [f, i] of info) for (const s of i.selectors) {
+  if (!declarantes.has(s)) declarantes.set(s, []);
+  declarantes.get(s).push(f);
+}
 const selUsers = new Map(); // declarable ts -> [user ts]
 for (const [f, i] of info) {
   const res = [];
@@ -236,8 +244,17 @@ for (const [f, i] of info) {
   }
   if (i.pipe) res.push(new RegExp(`\\|\\s*${esc(i.pipe)}\\b`));
   if (!res.length) continue;
+  const rivais = new Set(i.selectors.flatMap((x) => declarantes.get(x) || []).filter((g) => g !== f));
   const users = [];
-  for (const [u, t] of tplOf) if (u !== f && res.some((r) => r.test(t))) users.push(u);
+  for (const [u, t] of tplOf) {
+    if (u === f || !res.some((r) => r.test(t))) continue;
+    if (rivais.size) {
+      const du = dominio(u);
+      const doMesmo = [...rivais].some((g) => dominio(g) === du);
+      if (dominio(f) !== du && (doMesmo || dominio(f) !== 'shared')) continue;
+    }
+    users.push(u);
+  }
   selUsers.set(f, users);
 }
 const declarable = (f) => ['Component', 'Directive', 'Pipe'].includes(info.get(f)?.kind);

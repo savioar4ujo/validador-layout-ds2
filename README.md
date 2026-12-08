@@ -13,6 +13,10 @@ INCONCLUSIVO ou NAO_APLICA, por tela e código.
 o novo caminho do menu), o validador julga por ele, não pelo exemplo genérico da regra. Todo código citado no card
 roda, esteja ou não pendente no relatório.
 
+**Task sem código TC citado** (bug, feature, refatoração): a skill valida as telas do card e as que o diff alcança com
+mudança visual — pendências do relatório nas telas que estão nele, todas as regras nas que não estão, e cortes sempre.
+Pendência que continua aberta fica registrada sem barrar a task; só `REGRESSAO` (estava OK e quebrou) barra.
+
 Os agentes só leem: não alteram código, não gravam no Jira e não clicam em ações que gravam dados.
 
 ## Requisitos

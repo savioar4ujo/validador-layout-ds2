@@ -135,6 +135,14 @@ citado numa task → avise o dev e peça a regra (não invente).
 3. **Definir as telas e códigos** conforme o modo:
    - Task: carregue `getJiraIssue` do MCP do Jira via `ToolSearch`; leia descrição, critérios e subtarefas;
      extraia `TC-\d{2}`, as telas citadas (nome, menu ou rota) e menção a corte/zoom/datepicker (→ cortes).
+     **Task sem nenhum código TC citado** (correção de bug, feature, refatoração que mexe em tela):
+     - telas = as citadas no card + as VISUAIS do `identificar-telas.py`;
+     - por tela: com relatório → as pendências dele (corrigida sem citar = APROVADO; continua = REPROVADO, registrado
+       como pendência aberta, não bloqueia a task); sem relatório → todos os TCs; `validador-cortes` sempre;
+     - diff que só alcança telas por lógica (service/model): só `validador-cortes` nas telas citadas no card, ou,
+       sem tela citada, diga que não há o que validar de layout e pare;
+     - no plano, deixe explícito que os códigos vieram do relatório/diff, não do card, para o dev cortar o que não
+       fizer sentido; no resultado, só `REGRESSAO` é motivo para barrar a task.
      **Todo código citado na task roda**, esteja ou não pendente no relatório. Leve para o agente o que a task
      define como esperado (ex.: coluna "Correção" com o texto do título) em `O que se espera para <código>:` —
      isso prevalece sobre o exemplo da regra.
