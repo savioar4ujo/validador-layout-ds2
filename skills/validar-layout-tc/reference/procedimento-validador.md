@@ -1,0 +1,102 @@
+# Procedimento comum dos validadores de layout (TC-xx e cortes)
+
+`<SKILL_DIR>` = pasta da skill `validar-layout-tc` dentro do plugin (vem no prompt como `SKILL_DIR:`).
+
+Todo agente `validador-tc-*` e o `validador-cortes` seguem este procedimento. A regra
+específica do código está no próprio agente; aqui ficam ambiente, medição e formato da
+resposta, para que todos meçam da mesma forma que o relatório original.
+
+## Entradas que o agente recebe
+
+- `tela`: id da tela no `achados.json` (ex.: `compra-pedido-de-compra`) **ou** a rota local
+  (ex.: `/compra/pedido-compra/consulta`).
+- `task` (opcional): chave Jira da correção, para ler o que foi prometido.
+- `base` (opcional): URL do front local. Padrão `http://localhost:4200`.
+
+## 1. Ler o "antes"
+
+1. Abra `<SKILL_DIR>/reference/achados.json` e localize a tela pelo `id`
+   ou pelo `url` (o `url` do relatório é o caminho do stag; o mesmo caminho vale no local).
+2. Anote, para o seu código: `status`, `regra`, `evidencia` e se é `desconsiderada`.
+3. Se `desconsiderada: true`, responda `DESCONSIDERADA` sem abrir o navegador
+   (TC-06, 07, 11, 12, 15, 16, 17 e 20 foram alinhadas na documentação do layout;
+   TC-18 e TC-19 são desconsideradas em telas com `datatable-tree`).
+
+## 2. Ler o que mudou no código (estático, rápido)
+
+- `git diff --stat main...HEAD` (rodando na raiz do clone do VRSuper — o diretório da sessão; se a sessão não estiver no VRSuper, o caminho vem no prompt como `REPO:`) e o diff dos arquivos da tela.
+  Ache o componente pela rota (`src/app/pages/**/<feature>/*routing*` ou `getPageRoutes`).
+- Isso serve para apontar **onde** a correção foi feita e se ela é genérica (ex.: mexeu no
+  `vr-consulta-filter`/`BaseConsultaComponent`, o que afeta todas as consultas) — nesse caso,
+  registre no relatório que a validação vale também para as outras telas que usam a base.
+- O código **não decide** o veredito; o navegador decide.
+
+## 3. Ambiente local
+
+- Não rode `npm`/`ng` no host. O front sobe no container (`docker compose up`).
+- Verifique se o front responde: `curl -s -o /dev/null -w '%{http_code}' http://localhost:4200`.
+  Se não for 200, responda `INCONCLUSIVO — front local fora do ar` e pare.
+- Use o Playwright MCP do dev. O nome das ferramentas depende de como ele foi instalado:
+  `mcp__playwright__browser_*` (o mais comum) ou `mcp__plugin_<plugin>_playwright__browser_*`.
+  Carregue os schemas com `ToolSearch` (consulta `playwright browser_navigate browser_resize browser_evaluate`).
+  Sem nenhuma ferramenta de Playwright → `INCONCLUSIVO — Playwright MCP não instalado (ver README do plugin)`.
+- **Login**: use a sessão já salva no perfil do Playwright. Se a navegação cair em `/login`
+  ou `/loginrede`, **não** tente senha: responda `INCONCLUSIVO — sessão local expirada,
+  faça login em http://localhost:4200 no navegador do Playwright` e pare.
+  401 em tudo depois do login = Kong local sem `cookie_names=vrsuper_session` (ARQ-176):
+  reporte, não conserte.
+- **Um navegador para todos**: os validadores rodam em sequência, nunca em paralelo
+  (o redimensionamento é do navegador inteiro). Não feche o navegador ao terminar.
+
+## 4. Zooms (mesmos do relatório)
+
+Resolução mínima 1366x768. O relatório simula o zoom do navegador pelo viewport CSS:
+
+| Zoom | Viewport (`browser_resize`) |
+| ---- | --------------------------- |
+| 67%  | 2039 x 945                  |
+| 80%  | 1708 x 791                  |
+| 90%  | 1518 x 703                  |
+| 100% | 1366 x 633                  |
+
+Depois de cada `browser_resize`, espere ~800 ms (o datatable recalcula colunas) antes de medir.
+Valide em **todos os quatro** quando a regra for visual; o defeito costuma aparecer só em 90%/100%.
+
+## 5. Medição
+
+- Estrutura e textos: `browser_snapshot` (acessibilidade) e `browser_evaluate`.
+- Corte/visibilidade: use `<SKILL_DIR>/scripts/medir-corte.js` (leia o arquivo, troque `__SELETOR__` e
+  `__TEXTO__` e passe o conteúdo inteiro como `function` do `browser_evaluate`). Ele devolve,
+  por elemento, `%` cortado, px perdidos e o ancestral que corta — o mesmo critério do relatório.
+- Screenshot como evidência: `browser_take_screenshot` com `filename`
+  `validacao-<tela>-<TC>-<zoom>.png` (o Playwright MCP grava na pasta de saída dele, em geral `.playwright-mcp/`
+  do diretório da sessão); informe o caminho que a ferramenta devolver.
+
+## 6. Segurança
+
+Nunca clique em ação que grava ou processa: Salvar, Finalizar, Estornar, Cancelar pedido,
+Excluir/Remover, Inativar/Ativar, Importar, Enviar, Baixar em lote, Alterar Comprador,
+Importar Feriados (dispara POST direto). Para conferir um atalho desses, use hover/tooltip
+e o código. Abrir modal de cadastro/consulta e fechar sem salvar é permitido.
+
+## 7. Resposta (formato fixo — o orquestrador lê isto)
+
+```
+VEREDITO: APROVADO | REPROVADO | REGRESSAO | INCONCLUSIVO | NAO_APLICA | DESCONSIDERADA
+TELA: <id> (<rota local>)
+CODIGO: TC-xx | CORTES
+ANTES (relatório): <status + evidência resumida>
+DEPOIS (local): <o que foi observado, por zoom quando visual>
+CODIGO ALTERADO: <arquivos relevantes do diff, ou "nenhum arquivo da tela no diff">
+EVIDENCIAS: <caminhos dos screenshots>
+OBSERVACOES: <efeitos colaterais, telas irmãs afetadas, dúvidas>
+```
+
+- `APROVADO`: estava fora do padrão (ou alvo da task) e agora cumpre a regra em todos os zooms.
+- `REPROVADO`: estava fora e continua fora (diga em que zoom/onde).
+- `REGRESSAO`: estava OK no relatório e agora está fora — sempre relate, mesmo fora do escopo.
+- `NAO_APLICA`: a regra não se aplica à tela (justifique com a regra, ex.: sem '+ Novo' em relatório).
+- `INCONCLUSIVO`: não foi possível ver (ambiente, sessão, filtro obrigatório sem dado local,
+  tabela vazia no local). Diga exatamente o que faltou.
+
+Responda em português, curto, sem inventar: se não viu, é `INCONCLUSIVO`.
