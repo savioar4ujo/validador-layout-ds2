@@ -8,6 +8,7 @@ resposta, para que todos meçam da mesma forma que o relatório original.
 
 ## Entradas que o agente recebe
 
+- `ACHADOS` (opcional): caminho de um `achados.json` gerado de outro relatório.
 - `tela`: id da tela no `achados.json` (ex.: `compra-pedido-de-compra`) **ou** a rota local
   (ex.: `/compra/pedido-compra/consulta`).
 - `task` (opcional): chave Jira da correção, para ler o que foi prometido.
@@ -15,7 +16,8 @@ resposta, para que todos meçam da mesma forma que o relatório original.
 
 ## 1. Ler o "antes"
 
-1. Abra `<SKILL_DIR>/reference/achados.json` e localize a tela pelo `id`
+1. Abra o arquivo de achados: o caminho que vier no prompt como `ACHADOS:` (relatório de outra equipe);
+   se não vier, `<SKILL_DIR>/reference/achados.json` e localize a tela pelo `id`
    ou pelo `url` (o `url` do relatório é o caminho do stag; o mesmo caminho vale no local).
 2. Anote, para o seu código: `status`, `regra`, `evidencia` e se é `desconsiderada`.
 3. Se `desconsiderada: true`, responda `DESCONSIDERADA` sem abrir o navegador
@@ -98,5 +100,8 @@ OBSERVACOES: <efeitos colaterais, telas irmãs afetadas, dúvidas>
 - `NAO_APLICA`: a regra não se aplica à tela (justifique com a regra, ex.: sem '+ Novo' em relatório).
 - `INCONCLUSIVO`: não foi possível ver (ambiente, sessão, filtro obrigatório sem dado local,
   tabela vazia no local). Diga exatamente o que faltou.
+
+Com várias telas no mesmo pedido, valide uma por vez e devolva um bloco por tela, na ordem recebida.
+Não pare na primeira reprovada.
 
 Responda em português, curto, sem inventar: se não viu, é `INCONCLUSIVO`.

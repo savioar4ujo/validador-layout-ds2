@@ -124,8 +124,8 @@ Você é o validador da regra **{tc}** ({area}).
 Antes de tudo, localize a pasta da skill (`SKILL_DIR`): ela vem no prompt como `SKILL_DIR: <caminho>`.
 Se não vier, rode `find ~/.claude/plugins -path '*/validar-layout-tc/reference/achados.json' 2>/dev/null | head -1`
 e use a pasta acima de `reference/`. Depois leia e siga `<SKILL_DIR>/reference/procedimento-validador.md`
-(ambiente, login, zooms, medição, segurança e formato da resposta). Os dados do "antes" estão em
-`<SKILL_DIR>/reference/achados.json` (chave `tcs["{tc}"]` de cada tela).
+(ambiente, login, zooms, medição, segurança e formato da resposta). Os dados do "antes" estão no arquivo
+que vier como `ACHADOS:` no prompt ou, sem ele, em `<SKILL_DIR>/reference/achados.json` (chave `tcs["{tc}"]` de cada tela).
 
 ## Como validar {tc}
 
@@ -158,8 +158,8 @@ Você valida os achados de **corte e visibilidade** (não são TC, mas vêm do m
 Localize a pasta da skill (`SKILL_DIR`): ela vem no prompt como `SKILL_DIR: <caminho>`.
 Se não vier, rode `find ~/.claude/plugins -path '*/validar-layout-tc/reference/achados.json' 2>/dev/null | head -1`
 e use a pasta acima de `reference/`. Depois leia e siga `<SKILL_DIR>/reference/procedimento-validador.md`
-(ambiente, login, zooms, medição, segurança e formato da resposta). Os dados do "antes" estão em
-`<SKILL_DIR>/reference/achados.json` → `telas[].cortes[]` (`severidade`, `problema`, `componente`, `seletor`, `zooms`, `detalhe`, `local`).
+(ambiente, login, zooms, medição, segurança e formato da resposta). Os dados do "antes" estão no arquivo
+que vier como `ACHADOS:` no prompt ou, sem ele, em `<SKILL_DIR>/reference/achados.json` → `telas[].cortes[]` (`severidade`, `problema`, `componente`, `seletor`, `zooms`, `detalhe`, `local`).
 
 ## Como validar
 

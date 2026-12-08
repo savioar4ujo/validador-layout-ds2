@@ -70,12 +70,34 @@ Abra o Claude Code **na raiz do clone do VRSuper**, na branch da correção, com
 ```
 /validador-layout-ds2:validar-layout-tc GEN-1400
 /validador-layout-ds2:validar-layout-tc compra-pedido-de-compra TC-04
-/validador-layout-ds2:validar-layout-tc compra-cadastro-tabela-de-fornecedor TC-08 cortes --completo
+/validador-layout-ds2:validar-layout-tc --escopo Compra
+/validador-layout-ds2:validar-layout-tc --tudo --relatorio ~/Downloads/relatorio-outra-equipe.html
 ```
 
-Ou em linguagem natural: "valide a task GEN-1400 de layout".
+Os modos:
 
-`--completo` roda todos os códigos ativos nas telas tocadas (pega regressão). `--base` muda a URL do front.
+| Modo | Exemplo | O que valida |
+| ---- | ------- | ------------ |
+| Task | `GEN-1400` ou `GEN-1400 GEN-1401` | todos os TCs e telas citados na(s) task(s) — uma task pode trazer vários TCs |
+| Escopo da equipe | `--escopo Compra`, `--escopo "Administrativo > Precificação, Cadastro"` | as pendências de todas as telas daquele menu |
+| Relatório inteiro | `--tudo` | as pendências de todas as telas do relatório |
+| Manual | `compra-pedido-de-compra TC-04 cortes` | exatamente o informado |
+
+Filtros combinam com qualquer modo: `--escopo Compra TC-04 TC-08` valida só esses códigos nas telas de Compra.
+
+**Pendência** = TC marcado `❌ Fora do padrão` (não desconsiderado) e cortes Crítica/Alta confirmados no local.
+`--completo` passa a rodar todos os códigos ativos (pega regressão) e todos os cortes da severidade pedida
+(`--severidade Crítica,Alta,Média,Baixa`).
+
+**Relatório de outra equipe**: `--relatorio ~/Downloads/relatorio-<equipe>.html` (ou o `.json` já extraído).
+O plugin traz embutido o relatório Genesis (Administrativo, Cadastro e Compra).
+
+O resultado vai para `~/validacao-layout/<data>-<task|escopo|tudo>.md`, gravado a cada agente concluído: se a
+sessão cair, rode o mesmo comando e ele continua de onde parou. Na conversa aparece só o resumo.
+
+Ou em linguagem natural: "valide a task GEN-1400 de layout", "valide o escopo de Compra".
+
+`--base` muda a URL do front (worktree em outra porta).
 
 O id da tela é o do relatório (ex.: `compra-pedido-de-compra`); também vale o nome da tela ou a rota.
 Os agentes rodam um de cada vez, porque compartilham o mesmo navegador.
