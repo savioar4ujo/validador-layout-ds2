@@ -33,7 +33,9 @@ Opções:
 - `--completo`: além das pendências, roda **todos** os códigos ativos nas telas do plano (pega regressão em regra
   que estava OK).
 - `--severidade Crítica,Alta,Média,Baixa`: severidades de corte a validar. Padrão `Crítica,Alta`.
-- `--base http://localhost:4201`: front em outra porta (worktree). Padrão `http://localhost:4200`.
+- `--base <url>`: front em outra porta (worktree, ex. `http://localhost:4201`) ou o **stag**
+  (`https://super-stag.vrsoft.com.br`). Padrão `http://localhost:4200`. No stag mede-se o que está publicado, não
+  a branch; a pré-checagem pula clone/diff/docker e só confere a sessão; avise isso no relatório.
 
 ### O que é "pendência" (padrão dos modos Escopo e Tudo)
 
@@ -81,6 +83,7 @@ desconsiderada (`desconsiderada: true`), siga o relatório.
      instalação do README do plugin (seção Requisitos) e pare.
    - Sessão no front: navegue para `<base>/dashboard`. Caiu em `/login`/`/loginrede` → peça ao dev para logar no
      navegador aberto pelo Playwright e responder "pronto" (não peça nem guarde senha).
+   - Veja o idioma da interface do usuário logado e passe-o aos agentes (não troque; procedimento 5b).
    - Mostre a branch e os arquivos de tela no diff: `git branch --show-current` e `git diff --stat main...HEAD`.
      No modo Escopo/Tudo o diff é só informativo: a validação é do estado atual da branch, corrigido por
      qualquer task.
@@ -111,17 +114,19 @@ desconsiderada (`desconsiderada: true`), siga o relatório.
    `SKILL_DIR: <caminho>. ACHADOS: <caminho, se não for o embutido>. REPO: <clone>. Base: <url>. Telas: <ids e rotas>. Task: <chave ou "escopo <x>">. O que se espera para <código>: <trecho da task ou "corrigir a pendência do relatório">.`
    Para `validador-cortes`, informe também as severidades e se entram os achados `dad`/`enc`.
    **Nunca em paralelo**: todos usam o mesmo navegador do Playwright e redimensionam o viewport.
-6. **Gravar o progresso** depois de **cada** chamada de agente (o passo 7 é o mesmo arquivo), para não perder a
+6. **Gravar o progresso** depois de **cada** chamada de agente (o passo 8 é o mesmo arquivo), para não perder a
    rodada se a sessão cair. Ao retomar uma rodada, leia o arquivo e pule as combinações tela × código que já
    têm veredito diferente de INCONCLUSIVO.
-7. **Relatório de resultado**: `~/validacao-layout/<AAAA-MM-DD>-<task|escopo|tudo>.md`, com:
+7. **Evidências**: depois de cada agente, copie os screenshots que ele citou de `.playwright-mcp/` do clone para
+   `~/validacao-layout/evidencias/` e use esse caminho no relatório.
+8. **Relatório de resultado**: `~/validacao-layout/<AAAA-MM-DD>-<task|escopo|tudo>.md`, com:
    - cabeçalho: branch, commit (`git rev-parse --short HEAD`), relatório de origem, modo e filtros;
-   - resumo por veredito (contagem) e por tela;
+   - resumo por veredito (contagem, incluindo FALSO_POSITIVO) e por tela;
    - tabela `Tela | Código | Antes | Veredito | Evidência`, com REGRESSAO e REPROVADO no topo;
    - inconclusivos com o que falta para fechar cada um;
    - observações (correções em componente base que afetam telas fora do escopo).
    Na conversa, mostre só o resumo e o caminho do arquivo.
-8. **Jira**: só comente em task se o dev pedir; mostre o texto antes.
+9. **Jira**: só comente em task se o dev pedir; mostre o texto antes.
 
 ## Regras
 

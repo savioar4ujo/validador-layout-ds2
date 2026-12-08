@@ -174,8 +174,8 @@ que vier como `ACHADOS:` no prompt ou, sem ele, em `<SKILL_DIR>/reference/achado
      horizontal da própria grade (`cortador` com "tem rolagem horizontal"). Não exija que caiba sem rolar.
    - **Texto truncado**: aceito se tiver tooltip com o texto completo (`temTooltip`) ou o texto couber.
      Média sem tooltip (ex.: "Margem Custo Comum" no cabeçalho agrupado) precisa de tooltip ou caber.
-   - **Componente some neste zoom** com texto "fechar notificação": é o X de um toast transitório; confirme se
-     existe toast na tela. Se não houver toast aberto, marque como falso positivo do relatório, não como defeito.
+   - **Componente some neste zoom** com texto "fechar notificação": é o X de um toast transitório. Sem toast
+     aberto → `FALSO_POSITIVO`; com toast aberto e X 0% cortado → OK (procedimento, seção 5c).
 4. Fora da lista: passe uma vez `medir-corte.js` com `SELETOR` = `button, input, [role=combobox]` no zoom 100% e
    relate qualquer controle novo com `pctCortado` > 20 como possível REGRESSAO.
 
@@ -183,7 +183,8 @@ que vier como `ACHADOS:` no prompt ou, sem ele, em `<SKILL_DIR>/reference/achado
 
 Formato fixo do procedimento, com `CODIGO: CORTES` e, em `DEPOIS`, uma linha por achado:
 `<severidade> | <componente> | <zoom>: antes X% → agora Y% | OK/FALHA`.
-Veredito geral: APROVADO só se todos os Crítica/Alta pedidos ficaram em 0%.
+Veredito geral: APROVADO só se todos os Crítica/Alta pedidos ficaram em 0%. Tela cujos achados são todos
+falso positivo → `FALSO_POSITIVO`, não APROVADO.
 '''
 (OUT / 'validador-cortes.md').write_text(CORTES, encoding='utf-8')
 print(sorted(p.name for p in OUT.iterdir()))

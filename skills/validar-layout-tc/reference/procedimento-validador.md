@@ -12,7 +12,9 @@ resposta, para que todos meçam da mesma forma que o relatório original.
 - `tela`: id da tela no `achados.json` (ex.: `compra-pedido-de-compra`) **ou** a rota local
   (ex.: `/compra/pedido-compra/consulta`).
 - `task` (opcional): chave Jira da correção, para ler o que foi prometido.
-- `base` (opcional): URL do front local. Padrão `http://localhost:4200`.
+- `base` (opcional): URL do front. Padrão `http://localhost:4200`. Pode ser o stag
+  (`https://super-stag.vrsoft.com.br`): aí se mede o que está **publicado**, não a branch local, e o passo 3
+  (docker/curl do front local) não se aplica — o orquestrador já checou a sessão.
 
 ## 1. Ler o "antes"
 
@@ -68,15 +70,36 @@ Valide em **todos os quatro** quando a regra for visual; o defeito costuma apare
 
 - Estrutura e textos: `browser_snapshot` (acessibilidade) e `browser_evaluate`.
 - Corte/visibilidade: use `<SKILL_DIR>/scripts/medir-corte.js` (leia o arquivo, troque `__SELETOR__` e
-  `__TEXTO__` e passe o conteúdo inteiro como `function` do `browser_evaluate`). Ele devolve,
+  `__TEXTO__` e passe o conteúdo inteiro como `function` do `browser_evaluate`). **Não reescreva a medição**
+  (nem por `getBoundingClientRect` solto): o script é o critério do relatório e é o que torna antes e depois
+  comparáveis. Ele devolve,
   por elemento, `%` cortado, px perdidos e o ancestral que corta — o mesmo critério do relatório.
-- Screenshot como evidência: `browser_take_screenshot` com `filename`
-  `validacao-<tela>-<TC>-<zoom>.png` (o Playwright MCP grava na pasta de saída dele, em geral `.playwright-mcp/`
-  do diretório da sessão); informe o caminho que a ferramenta devolver.
+- Screenshot como evidência: `browser_take_screenshot` com `filename` **relativo**
+  `.playwright-mcp/validacao-<tela>-<codigo>-<zoom>.png`. O Playwright MCP só grava dentro do diretório da
+  sessão (caminho absoluto fora dele é recusado) e `.playwright-mcp/` não entra no git. Tire pelo menos um da
+  falha mais grave de cada tela, **no zoom em que ela aparece**. Informe o caminho devolvido.
+
+## 5b. Idioma da interface
+
+O relatório foi gerado em pt-BR; o usuário logado pode estar em outro idioma (veja o `lang` do `<html>` ou um
+rótulo conhecido). **Não troque o idioma** (é preferência gravada na conta). Prefira o `seletor` do achado; para
+texto, ache o equivalente nas chaves de `src/assets/translations-i18n/frontend/` do clone (pt-BR → en-US/es).
+Datas mudam de formato (`31/12/2026` × `12/31/2026`) e, com isso, de largura: diferença de poucos % num corte
+de data entre idiomas não é regressão por si só.
+
+## 5c. O que não é defeito
+
+- **"fechar notificação" que some**: é o X de um toast transitório. Sem toast aberto → `FALSO_POSITIVO`.
+  Com toast aberto e o X 0% cortado → OK.
+- **Chave i18n crua em atributo de `vrc-button`** (`BUTTONS.FINALIZAR` em `tooltip`/`aria-*`): o componente traduz
+  internamente. Só é defeito se o **texto exibido** no tooltip (hover) aparecer cru.
+- **Menu lateral global** (`sidebar-menu`) cortado com rolagem própria: não pertence à tela.
+- **Mesmo defeito em outro zoom** (ex.: o datepicker cortado a 90% também corta 7–10% a 80%/100%): é o mesmo
+  achado, não `REGRESSAO`; registre em OBSERVACOES. `REGRESSAO` é controle/regra que estava OK e quebrou.
 
 ## 6. Segurança
 
-Nunca clique em ação que grava ou processa: Salvar, Finalizar, Estornar, Cancelar pedido,
+Vale em dobro no stag (ambiente compartilhado). Nunca clique em ação que grava ou processa: Salvar, Finalizar, Estornar, Cancelar pedido,
 Excluir/Remover, Inativar/Ativar, Importar, Enviar, Baixar em lote, Alterar Comprador,
 Importar Feriados (dispara POST direto). Para conferir um atalho desses, use hover/tooltip
 e o código. Abrir modal de cadastro/consulta e fechar sem salvar é permitido.
@@ -84,7 +107,7 @@ e o código. Abrir modal de cadastro/consulta e fechar sem salvar é permitido.
 ## 7. Resposta (formato fixo — o orquestrador lê isto)
 
 ```
-VEREDITO: APROVADO | REPROVADO | REGRESSAO | INCONCLUSIVO | NAO_APLICA | DESCONSIDERADA
+VEREDITO: APROVADO | REPROVADO | REGRESSAO | FALSO_POSITIVO | INCONCLUSIVO | NAO_APLICA | DESCONSIDERADA
 TELA: <id> (<rota local>)
 CODIGO: TC-xx | CORTES
 ANTES (relatório): <status + evidência resumida>
@@ -97,6 +120,7 @@ OBSERVACOES: <efeitos colaterais, telas irmãs afetadas, dúvidas>
 - `APROVADO`: estava fora do padrão (ou alvo da task) e agora cumpre a regra em todos os zooms.
 - `REPROVADO`: estava fora e continua fora (diga em que zoom/onde).
 - `REGRESSAO`: estava OK no relatório e agora está fora — sempre relate, mesmo fora do escopo.
+- `FALSO_POSITIVO`: o achado do relatório não é defeito (ver 5c). Não use `APROVADO` para isso.
 - `NAO_APLICA`: a regra não se aplica à tela (justifique com a regra, ex.: sem '+ Novo' em relatório).
 - `INCONCLUSIVO`: não foi possível ver (ambiente, sessão, filtro obrigatório sem dado local,
   tabela vazia no local). Diga exatamente o que faltou.
