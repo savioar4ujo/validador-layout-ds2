@@ -4,9 +4,14 @@ Plugin do Claude Code que valida **na máquina do dev** se a correção de uma t
 resolveu o que o relatório de validação de layout Genesis apontou.
 
 O relatório separa os problemas por código (`TC-01` … `TC-20`, do documento "Layout Tela de Consulta — DS 2.0")
-e por cortes/visibilidade de componentes. Este plugin traz **um agente validador por código TC ativo** e um para
-cortes. A skill `validar-layout-tc` lê a task do Jira, escolhe os agentes e consolida o resultado:
-APROVADO, REPROVADO, REGRESSAO (estava OK e quebrou), INCONCLUSIVO ou NAO_APLICA, por tela e código.
+e por cortes/visibilidade de componentes. Este plugin traz **um agente validador por código TC** (19 — o TC-06 não
+tem regra no relatório, ver Agentes) e um para cortes. A skill `validar-layout-tc` lê a task do Jira, escolhe os
+agentes e consolida o resultado: APROVADO, REPROVADO, REGRESSAO (estava OK e quebrou), FALSO_POSITIVO,
+INCONCLUSIVO ou NAO_APLICA, por tela e código.
+
+**O que a task pede prevalece**: se o card define o resultado esperado (ex.: coluna "Correção" com o título exato,
+o novo caminho do menu), o validador julga por ele, não pelo exemplo genérico da regra. Todo código citado no card
+roda, esteja ou não pendente no relatório.
 
 Os agentes só leem: não alteram código, não gravam no Jira e não clicam em ações que gravam dados.
 
@@ -114,7 +119,8 @@ Precisa do front no ar (o script roda no container dele) ou de `node` + `node_mo
 
 Filtros combinam com qualquer modo: `--escopo Compra TC-04 TC-08` valida só esses códigos nas telas de Compra.
 
-**Pendência** = TC marcado `❌ Fora do padrão` (não desconsiderado) e cortes Crítica/Alta confirmados no local.
+**Pendência** = TC marcado `❌ Fora do padrão` e cortes Crítica/Alta confirmados no local. No Genesis: 107 TCs
+(TC-15: 38, TC-11: 23, TC-16: 17, TC-12: 10, TC-17: 7, TC-04: 5, TC-02: 4, TC-20: 2, TC-08: 1) e 37 cortes.
 `--completo` passa a rodar todos os códigos ativos (pega regressão) e todos os cortes da severidade pedida
 (`--severidade Crítica,Alta,Média,Baixa`).
 
@@ -143,17 +149,31 @@ Os agentes rodam um de cada vez, porque compartilham o mesmo navegador.
 | TC-03 | `validador-tc-03` | Atalho `+ Novo` ao lado do título |
 | TC-04 | `validador-tc-04` | Header só com ações de tela; ações de registro no menu ⋮ |
 | TC-05 | `validador-tc-05` | Até 5 filtros principais |
+| TC-07 | `validador-tc-07` | Botão "Filtros" abre o painel lateral (obrigatório com mais de 5 filtros) |
 | TC-08 | `validador-tc-08` | "Filtros salvos" presente e visível |
 | TC-09 | `validador-tc-09` | "Consultar" no fim da última linha, à direita |
 | TC-10 | `validador-tc-10` | Estrutura do painel de Filtros Avançados |
+| TC-11 | `validador-tc-11` | Rodapé fixo "Limpar filtros"/"Consultar"; "Salvar como..." só com campo preenchido |
+| TC-12 | `validador-tc-12` | Campos do painel na ordem da hierarquia de 9 grupos |
 | TC-13 | `validador-tc-13` | Cards totalizadores (até 6, entre filtros e resultados) |
 | TC-14 | `validador-tc-14` | Estado inicial vazio |
+| TC-15 | `validador-tc-15` | Checkbox de seleção em massa no cabeçalho |
+| TC-16 | `validador-tc-16` | Coluna "Ações" com ⋮ em cada linha |
+| TC-17 | `validador-tc-17` | Ícones "Ajustar colunas" e "Exportar" acima da tabela |
 | TC-18 | `validador-tc-18` | Carregamento por rolagem e `X de Y` |
 | TC-19 | `validador-tc-19` | Reload ao lado do `X de Y` |
+| TC-20 | `validador-tc-20` | Menu da linha abre no hover; ações destrutivas em vermelho, com divisor |
 | — | `validador-cortes` | Componentes cortados / sumindo / texto truncado |
 
-Sem agente por estarem desconsiderados (alinhados na documentação do layout): TC-06, 07, 11, 12, 15, 16, 17 e 20.
-TC-18 e TC-19 são desconsiderados em telas com árvore (`datatable-tree`).
+Todas as regras valem, inclusive TC-18 e TC-19 em grade em árvore. O relatório Genesis marcou algumas como
+"desconsideradas" por engano; o extrator recupera o status original e elas entram normalmente.
+
+**TC-06**: o relatório não traz o texto da regra nem resultado em nenhuma tela, então ainda não há validador. Se uma
+task citar TC-06, a skill avisa e pede a regra.
+
+**Mudança de menu** (caminho ou nome de item, ex.: "Compra > Pesquisa > Lançamento" virar "Compra > Lançamento"):
+o menu vem do VRMasterAPIUsuario, não do VRSuper. Para validar no local, a API de Usuário precisa estar na branch da
+task; no stag, depois do deploy dela. O TC-02 confere o menu lateral, a rota nova e o que acontece com a antiga.
 
 ## Manutenção
 

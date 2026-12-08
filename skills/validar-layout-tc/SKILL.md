@@ -1,6 +1,6 @@
 ---
 name: validar-layout-tc
-description: Valida localmente (localhost:4200) as telas do VRSuper no padrão "Layout Tela de Consulta — DS 2.0" (códigos TC-xx) e cortes/visibilidade, comparando com o relatório de layout quando a tela está nele. Funciona por task do Jira, pelos arquivos alterados na branch (descobre sozinho quais telas validar), por escopo de qualquer módulo/submenu do menu do sistema ou pelo relatório inteiro; roda um agente validador por código (validador-tc-01 … validador-tc-19, validador-cortes) e consolida APROVADO/REPROVADO/REGRESSAO por tela. Use quando o dev pedir "validar a task X de layout", "validar o que mudei na branch", "quais telas preciso validar", "validar o escopo de Fiscal", "validar TC-04 na tela Y".
+description: Valida localmente (localhost:4200) as telas do VRSuper no padrão "Layout Tela de Consulta — DS 2.0" (códigos TC-xx) e cortes/visibilidade, comparando com o relatório de layout quando a tela está nele. Funciona por task do Jira, pelos arquivos alterados na branch (descobre sozinho quais telas validar), por escopo de qualquer módulo/submenu do menu do sistema ou pelo relatório inteiro; roda um agente validador por código (validador-tc-01 … validador-tc-20, validador-cortes) e consolida APROVADO/REPROVADO/REGRESSAO por tela. Use quando o dev pedir "validar a task X de layout", "validar o que mudei na branch", "quais telas preciso validar", "validar o escopo de Fiscal", "validar TC-04 na tela Y".
 argument-hint: "<CHAVE-JIRA> | --diff [--base-git <ref>] | --escopo <menu> | --tudo | --listar-escopos | <tela> <TC-xx...>  [--relatorio <html|json>] [--completo] [--incluir-logica] [--base <url>]"
 ---
 
@@ -75,14 +75,15 @@ Opções:
 
 Para cada tela do plano:
 
-- cada TC com status `❌ Fora do padrão` e `desconsiderada: false`;
+- cada TC com status `❌ Fora do padrão`;
 - os cortes nas severidades pedidas com `local` = `ok` ou `par` (confirmados no Super local). Os de `local`
   `dad`/`enc`/`nao` entram só com `--completo`.
 
 Tela do relatório sem nenhuma pendência fica fora do plano (com `--completo` ela entra, para checar regressão).
 Tela fora do relatório entra sempre no Escopo (é o único jeito de saber se cumpre o padrão).
-No relatório Genesis embutido, isso dá 10 TCs fora do padrão em 10 telas e 37 cortes Crítica/Alta confirmados em
-25 telas.
+No relatório Genesis embutido, isso dá 107 TCs fora do padrão (TC-15: 38, TC-11: 23, TC-16: 17, TC-12: 10, TC-17: 7,
+TC-04: 5, TC-02: 4, TC-20: 2, TC-08: 1) e 37 cortes Crítica/Alta confirmados em 25 telas. TC-18/19/20 ficaram
+"não verificado" em 24 telas (filtro obrigatório ou sem dados): entram com `--completo`.
 
 ## Códigos e agentes
 
@@ -95,18 +96,26 @@ Os agentes vêm neste plugin; o `subagent_type` leva o prefixo: `validador-layou
 | TC-03 | `validador-tc-03` | Header — atalho `+ Novo` |
 | TC-04 | `validador-tc-04` | Header — atalhos só de tela; ações de registro no ⋮ |
 | TC-05 | `validador-tc-05` | Filtros — até 5 principais |
+| TC-07 | `validador-tc-07` | Filtros — botão "Filtros" abre o painel (com mais de 5 filtros) |
 | TC-08 | `validador-tc-08` | Filtros — "Filtros salvos" presente e visível |
 | TC-09 | `validador-tc-09` | Filtros — "Consultar" no fim, à direita |
 | TC-10 | `validador-tc-10` | Filtros Avançados — estrutura do painel |
+| TC-11 | `validador-tc-11` | Filtros Avançados — rodapé "Limpar filtros"/"Consultar"; "Salvar como..." só com campo preenchido |
+| TC-12 | `validador-tc-12` | Filtros Avançados — ordem dos campos na hierarquia de 9 grupos |
 | TC-13 | `validador-tc-13` | Cards totalizadores |
 | TC-14 | `validador-tc-14` | Estado inicial vazio |
+| TC-15 | `validador-tc-15` | Checkbox de seleção em massa no cabeçalho |
+| TC-16 | `validador-tc-16` | Coluna "Ações" com ⋮ em cada linha |
+| TC-17 | `validador-tc-17` | Ícones "Ajustar colunas" e "Exportar" acima da tabela |
 | TC-18 | `validador-tc-18` | Lazy loading + `X de Y` |
 | TC-19 | `validador-tc-19` | Reload ao lado do `X de Y` |
+| TC-20 | `validador-tc-20` | Menu da linha abre no hover; destrutivas em vermelho com divisor |
 | cortes | `validador-cortes` | Componentes cortados / sumindo (não é TC) |
 
-Desconsideradas (alinhadas na documentação do layout, sem agente): TC-06, 07, 11, 12, 15, 16, 17, 20.
-TC-18 e TC-19 são desconsideradas em telas com `datatable-tree`. Se um relatório novo marcar outra regra como
-desconsiderada (`desconsiderada: true`), siga o relatório.
+**Nenhuma regra é desconsiderada.** O relatório Genesis marcou TC-06/07/11/12/15/16/17/20 (e TC-18/19 em árvore)
+como "desconsideradas" por engano; o `extrair-achados.py` recupera o status original ("era: …") e todas entram.
+**TC-06 não tem validador**: o relatório não traz o texto da regra nem resultado em nenhuma tela. Código TC-06
+citado numa task → avise o dev e peça a regra (não invente).
 
 ## Fluxo
 
@@ -126,6 +135,12 @@ desconsiderada (`desconsiderada: true`), siga o relatório.
 3. **Definir as telas e códigos** conforme o modo:
    - Task: carregue `getJiraIssue` do MCP do Jira via `ToolSearch`; leia descrição, critérios e subtarefas;
      extraia `TC-\d{2}`, as telas citadas (nome, menu ou rota) e menção a corte/zoom/datepicker (→ cortes).
+     **Todo código citado na task roda**, esteja ou não pendente no relatório. Leve para o agente o que a task
+     define como esperado (ex.: coluna "Correção" com o texto do título) em `O que se espera para <código>:` —
+     isso prevalece sobre o exemplo da regra.
+     Task que muda **menu** (caminho, nome do item): o menu vem do VRMasterAPIUsuario (`data-permissions.ts`) e às
+     vezes do `vrl-enum` (rota). No local, ele só aparece com a API de Usuário na branch da task; no stag, depois do
+     deploy dela. Depois do merge, regere o `menu.json` (`scripts/menu/gerar-menu.sh`).
      Sem Jira: peça telas e códigos ao dev.
      Uma task pode resolver **vários TCs em várias telas**. Monte os pares tela × código assim:
      - se a task associa código e tela ("TC-04 no Pedido de Compra, TC-02 em Grupo Preço"), use os pares dela;

@@ -17,7 +17,7 @@ que vier como `ACHADOS:` no prompt ou, sem ele, em `<SKILL_DIR>/reference/achado
 
 ## Como validar TC-19
 
-- Desconsiderada em telas com `datatable-tree`: responda DESCONSIDERADA se a grade for árvore.
+- Vale também para grade em árvore (`datatable-tree`).
 - Depois de consultar, o rodapé tem um botão de recarregar ao lado de `X de Y`, visível nos 4 zooms.
 - Clicar (seguro) refaz a consulta com os mesmos filtros: há nova requisição em `browser_network_requests` e o
   `Y` continua igual.

@@ -21,16 +21,18 @@ resposta, para que todos meçam da mesma forma que o relatório original.
 1. Abra o arquivo de achados: o caminho que vier no prompt como `ACHADOS:` (relatório de outra equipe);
    se não vier, `<SKILL_DIR>/reference/achados.json` e localize a tela pelo `id`
    ou pelo `url` (o `url` do relatório é o caminho do stag; o mesmo caminho vale no local).
-2. Anote, para o seu código: `status`, `regra`, `evidencia` e se é `desconsiderada`.
+2. Anote, para o seu código: `status`, `regra` e `evidencia`.
 3. **Tela fora do relatório** (nenhum `id` em `achados.json`; vem pela rota do menu, `<SKILL_DIR>/reference/menu.json`):
    não há "antes". Escreva `ANTES: sem relatório` e julgue só pela regra: cumpre → `APROVADO`, não cumpre →
    `REPROVADO` (nunca `REGRESSAO`, que exige um "antes" OK).
 4. **Tela que não é de consulta** (sem barra de filtros + grade de resultados: formulário de cadastro, calendário,
    árvore, dashboard, tela de parâmetros): os TCs não se aplicam → `NAO_APLICA` com o motivo. A rota do menu pode
    cair na consulta (`/<rota>/consulta`) por redirecionamento: julgue a tela onde ela cair.
-5. Se `desconsiderada: true`, responda `DESCONSIDERADA` sem abrir o navegador
-   (TC-06, 07, 11, 12, 15, 16, 17 e 20 foram alinhadas na documentação do layout;
-   TC-18 e TC-19 são desconsideradas em telas com `datatable-tree`).
+5. **O que a task pede prevalece.** Se o prompt traz o resultado esperado pela task (ex.: o texto exato do título, o
+   novo caminho do menu, onde os ícones devem ficar), ele é o critério do veredito, mesmo que difira do exemplo da
+   regra. Sem task, vale a regra.
+6. Todos os TCs valem, inclusive em grade em árvore (`datatable-tree`). O relatório Genesis marcou algumas regras
+   como "desconsideradas" por engano; o `achados.json` já traz o status original delas.
 
 ## 2. Ler o que mudou no código (estático, rápido)
 
@@ -113,7 +115,7 @@ e o código. Abrir modal de cadastro/consulta e fechar sem salvar é permitido.
 ## 7. Resposta (formato fixo — o orquestrador lê isto)
 
 ```
-VEREDITO: APROVADO | REPROVADO | REGRESSAO | FALSO_POSITIVO | INCONCLUSIVO | NAO_APLICA | DESCONSIDERADA
+VEREDITO: APROVADO | REPROVADO | REGRESSAO | FALSO_POSITIVO | INCONCLUSIVO | NAO_APLICA
 TELA: <id> (<rota local>)
 CODIGO: TC-xx | CORTES
 ANTES (relatório): <status + evidência resumida>

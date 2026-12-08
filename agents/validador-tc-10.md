@@ -25,8 +25,7 @@ que vier como `ACHADOS:` no prompt ou, sem ele, em `<SKILL_DIR>/reference/achado
 
 ## Armadilhas
 
-- Rodapé "Limpar/Aplicar" × "Limpar filtros/Consultar" é a TC-11, desconsiderada (já corrigida no VRUI): não julgue.
-- A ordem dos campos é a TC-12, desconsiderada: não julgue.
+- Rodapé do painel é a TC-11 e a ordem dos campos é a TC-12: têm validador próprio; aqui só a estrutura.
 
 ## Resposta
 

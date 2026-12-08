@@ -17,7 +17,7 @@ que vier como `ACHADOS:` no prompt ou, sem ele, em `<SKILL_DIR>/reference/achado
 
 ## Como validar TC-18
 
-- Desconsiderada em telas com `datatable-tree` (árvore): responda DESCONSIDERADA se a grade for árvore.
+- Vale também para grade em árvore (`datatable-tree`): o `X de Y` conta os itens carregados.
 - Consulte com filtros que tragam mais linhas que um lote (preencha só obrigatórios, com o período mais largo aceito).
 - Sem paginador numérico. Rodapé mostra `X de Y`. Role a grade até o fim: `X` cresce e nunca passa `Y`; sem linhas
   duplicadas entre lotes (compare a 1ª coluna do fim do lote 1 com o começo do lote 2).

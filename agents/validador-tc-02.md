@@ -17,12 +17,17 @@ que vier como `ACHADOS:` no prompt ou, sem ele, em `<SKILL_DIR>/reference/achado
 
 ## Como validar TC-02
 
-- O título existe no header e é o mesmo texto da entidade do menu.
-- Consulta de cadastro segue `Consulta de <Entidade>` **com preposição** (ex.: `Consulta de Família de Fornecedor`,
-  `Consulta de Grupo de Preço`), igual ao padrão das demais telas. Relatórios/análises mantêm o nome do menu
-  (`Análise de Compra e Venda`, `Sugestão de Compra`).
-- O título é específico: item de menu "Lançamento" em Pesquisa não pode virar "Consulta de Pesquisa" genérico se a task
-  definiu outro nome — compare com o que a task pede.
+- **Se a task define o texto esperado** (ex.: coluna "Correção": `Consulta de Família Fornecedor`), ele é o
+  critério, letra por letra (no idioma pt-BR; nos outros idiomas, confira que a chave foi traduzida). Não aplique
+  por cima a sua ideia de padrão.
+- Sem texto definido pela task: o título existe no header e reflete a entidade do menu; consulta de cadastro segue
+  `Consulta de <Entidade>` (com "de"); relatórios/análises mantêm o nome do menu (`Sugestão de Compra`).
+- Título genérico que não identifica a tela (ex.: "Consulta de Pesquisa" no item "Lançamento") → REPROVADO, salvo se
+  a task disser outra coisa.
+- **Task que muda o caminho do menu** (ex.: "Compra > Pesquisa > Lançamento passa a ser Compra > Lançamento"):
+  confira no menu lateral (abra o módulo e leia os itens; o menu vem do VRMasterAPIUsuario, não do VRSuper), abra a
+  rota pelo item novo e diga o que acontece com a rota antiga (redireciona, 404 ou continua). Se o título da tela não
+  foi definido pela task, só informe o título encontrado.
 - `document.title` (aba do navegador) não contém `[object Object]`, `undefined` nem chave i18n crua.
 - Se a correção trocou chave/valor de tradução, confira os 3 locales em
   `src/assets/translations-i18n/frontend/*.json` (pt-BR, es, en) com `grep`: a chave nova existe nos três.

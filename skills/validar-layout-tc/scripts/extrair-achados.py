@@ -78,8 +78,13 @@ class Parser(HTMLParser):
             c = self.row['cells']
             if self.row.get('tc'):
                 regra, _, evid = c[3].partition('\n')
-                self.tela['tcs'][c[0]] = {'area': c[1], 'status': c[2].split('\n')[0],
-                                          'desconsiderada': self.row['desc'],
+                status = c[2].split('\n')[0]
+                # O relatório marcou algumas regras como "Desconsiderada" por engano: vale o status original
+                # ("era: ❌ Fora do padrão · ...").
+                m = re.search(r'era:\s*([^·\n]+)', c[2])
+                if self.row['desc'] and m:
+                    status = m.group(1).strip()
+                self.tela['tcs'][c[0]] = {'area': c[1], 'status': status,
                                           'regra': regra.strip(), 'evidencia': evid.strip()}
             elif len(c) >= 5:
                 comp, _, sel = c[2].partition('\n')
@@ -102,4 +107,5 @@ p.feed(open(sys.argv[1], encoding='utf-8').read())
 json.dump({'fonte': sys.argv[1].split('/')[-1], 'telas': p.telas}, open(sys.argv[2], 'w', encoding='utf-8'),
           ensure_ascii=False, indent=1)
 print(len(p.telas), 'telas;', sum(len(t['cortes']) for t in p.telas), 'cortes;',
-      sum(1 for t in p.telas for k, v in t['tcs'].items() if v['status'].startswith('❌')), 'TCs fora do padrão')
+      sum(1 for t in p.telas for k, v in t['tcs'].items() if v['status'].startswith('❌')), 'TCs fora do padrão,',
+      sum(1 for t in p.telas for k, v in t['tcs'].items() if v['status'].startswith('⚠')), 'não verificados')

@@ -12,12 +12,17 @@ AG = {
 - Telas com abas no header (ex.: Arredondamento e Intervalo) também precisam da seta antes das abas.'''),
 
 'TC-02': ('Header', "Título da página presente e reflete a entidade consultada (ex.: 'Consulta de Produtos').",
-'''- O título existe no header e é o mesmo texto da entidade do menu.
-- Consulta de cadastro segue `Consulta de <Entidade>` **com preposição** (ex.: `Consulta de Família de Fornecedor`,
-  `Consulta de Grupo de Preço`), igual ao padrão das demais telas. Relatórios/análises mantêm o nome do menu
-  (`Análise de Compra e Venda`, `Sugestão de Compra`).
-- O título é específico: item de menu "Lançamento" em Pesquisa não pode virar "Consulta de Pesquisa" genérico se a task
-  definiu outro nome — compare com o que a task pede.
+'''- **Se a task define o texto esperado** (ex.: coluna "Correção": `Consulta de Família Fornecedor`), ele é o
+  critério, letra por letra (no idioma pt-BR; nos outros idiomas, confira que a chave foi traduzida). Não aplique
+  por cima a sua ideia de padrão.
+- Sem texto definido pela task: o título existe no header e reflete a entidade do menu; consulta de cadastro segue
+  `Consulta de <Entidade>` (com "de"); relatórios/análises mantêm o nome do menu (`Sugestão de Compra`).
+- Título genérico que não identifica a tela (ex.: "Consulta de Pesquisa" no item "Lançamento") → REPROVADO, salvo se
+  a task disser outra coisa.
+- **Task que muda o caminho do menu** (ex.: "Compra > Pesquisa > Lançamento passa a ser Compra > Lançamento"):
+  confira no menu lateral (abra o módulo e leia os itens; o menu vem do VRMasterAPIUsuario, não do VRSuper), abra a
+  rota pelo item novo e diga o que acontece com a rota antiga (redireciona, 404 ou continua). Se o título da tela não
+  foi definido pela task, só informe o título encontrado.
 - `document.title` (aba do navegador) não contém `[object Object]`, `undefined` nem chave i18n crua.
 - Se a correção trocou chave/valor de tradução, confira os 3 locales em
   `src/assets/translations-i18n/frontend/*.json` (pt-BR, es, en) com `grep`: a chave nova existe nos três.
@@ -56,6 +61,67 @@ AG = {
 '''- Checkbox na barra principal conta como filtro.
 - Se a correção moveu filtros, rode também a lógica do TC-09 (Consultar no fim da linha) e cite no OBSERVACOES.'''),
 
+'TC-07': ('Filtros', "Botão 'Filtros' presente, abrindo painel lateral de Filtros Avançados.",
+'''- Conte os filtros da tela (barra principal + os que a tela tem fora dela). Com **mais de 5**, é obrigatório o botão
+  "Filtros" na barra, e ele abre o painel lateral "Filtros avançados" (abrir é seguro).
+- Com 5 ou menos filtros e sem botão → NAO_APLICA. Com 5 ou menos e com botão, ele precisa abrir o painel (não pode
+  ser botão morto).
+- O botão fica visível nos 4 zooms (meça com o medir-corte.js).''',
+'''- Filtro escondido em outro lugar (aba, acordeão) conta para o total.'''),
+
+'TC-11': ('Filtros Avançados', "Rodapé fixo com 'Limpar filtros' e 'Consultar'; 'Salvar como...' oculto enquanto nenhum campo foi preenchido.",
+'''- Só com painel de Filtros Avançados; sem painel → NAO_APLICA.
+- Abra o painel. O rodapé fica fixo (role o conteúdo do painel e veja que o rodapé não se move) com os botões
+  **"Limpar filtros"** e **"Consultar"** (rótulos exatos; no relatório estavam "Limpar" e "Aplicar" → REPROVADO).
+- "Salvar como..." não aparece com o painel vazio; preencha um campo (digitar num campo de texto é seguro, não
+  confirme nada) e veja se ele aparece. Limpe o campo ao terminar.''',
+'''- O rodapé vem do `vr-consulta-filter`/VRUI: correção no componente vale para todas as consultas; diga isso em
+  OBSERVACOES. Na interface em inglês, compare pelas chaves de tradução.'''),
+
+'TC-12': ('Filtros Avançados', 'Campos do painel seguem a hierarquia de 9 grupos.',
+'''- Só com painel de Filtros Avançados; sem painel → NAO_APLICA.
+- Liste os campos do painel na ordem exibida e classifique cada um nos grupos (os do relatório):
+  1 Identidade do registro (código, número, nº pedido/cotação, código externo) · 2 Loja/empresa (inferido do
+  relatório: "Loja [2]") · 3 Temporal (períodos, datas; data genérica antes da específica) · 4 Classificação
+  (tipos, consulta, exibição) · 5 Status/situação · 6 Pessoas/entidades (fornecedor, comprador, cliente, operador,
+  representante, transportador) · 7 Produto/item (produto, mercadológico, marca, família, embalagem, descrição) ·
+  8 (não identificado no relatório) · 9 Fiscal/técnico (NCM, regra fiscal, PIS/COFINS).
+- A ordem dos grupos precisa ser crescente. Campo fora de ordem → REPROVADO, citando "X (grupo a) depois de Y (grupo b)".
+- Campo sem grupo claro (ex.: Fabricante, Processo, Oferta) → não reprove por ele; liste em OBSERVACOES.''',
+'''- A referência completa é o documento "Hierarquia de Filtros" (Google Docs); se a task trouxer outra ordem, ela
+  prevalece.'''),
+
+'TC-15': ('Data Table', 'Checkbox de seleção em massa no cabeçalho da tabela.',
+'''- O cabeçalho da grade tem o checkbox de selecionar tudo (`vrc-checkbox` na coluna de seleção), visível nos 4 zooms.
+- Marcar o checkbox (seguro, não grava) seleciona as linhas carregadas; desmarcar limpa. Com seleção, a barra de
+  ações em lote aparece (se a tela tiver); sem seleção, ela some.''',
+'''- Precisa de linhas para testar o comportamento; sem dados → julgue só a presença e diga INCONCLUSIVO no resto.
+- Não clique em nenhuma ação da barra de lote.'''),
+
+'TC-16': ('Data Table', "Coluna 'Ações' com menu kebab (⋮) em cada linha.",
+'''- A grade tem a coluna "Ações" e cada linha tem o ⋮ (conte linhas × ⋮ nas linhas visíveis).
+- A coluna fica alcançável nos 4 zooms (fixa à direita ou pela rolagem horizontal da grade).''',
+'''- Relatório analítico sem ação nenhuma por linha: se a task não pedir, informe em OBSERVACOES em vez de reprovar
+  (o relatório marcou como fora do padrão; siga a task).
+- Precisa de linhas; sem dados → INCONCLUSIVO.'''),
+
+'TC-17': ('Data Table', 'Ícones de Ajustes (sliders: ordenação/colunas) e Exportar/Compartilhar posicionados acima da tabela.',
+'''- Acima da grade (entre a barra de filtros/"Buscar nos resultados" e o cabeçalho), os ícones **"Ajustar colunas"** e
+  **"Exportar"** existem e ficam 100% visíveis nos 4 zooms (meça com o medir-corte.js; o defeito irmão do relatório
+  é eles ficarem fora da tela a 90%/100%).
+- Abrir "Ajustar colunas" e "Exportar" (o menu/painel deles) é seguro; feche sem exportar arquivo.
+- Mesmo posicionamento das demais consultas DS 2.0 (compare com uma consulta de referência, ex.
+  `/operacao/produto/consulta`).''',
+'''- Grade com `groupRowsBy` (ex.: Inconsistência de Vendas) pode ter escondido a toolbar de propósito antes: se voltou,
+  confira que exportar/ajustar não quebram o agrupamento (abra e feche, sem gerar arquivo).'''),
+
+'TC-20': ('Data Table', "Menu de ações da linha ('Mais ações') abre via hover sobre o ⋮, sem clique; ações destrutivas em vermelho e separadas por divisor.",
+'''- Passe o mouse (hover) no ⋮ de uma linha: o menu abre **sem clique**.
+- Ações destrutivas (Excluir, Remover) aparecem em vermelho (cor do token de perigo, compare `getComputedStyle`) e
+  separadas das demais por um divisor. Ação reversível (Inativar/Ativar) não precisa ser vermelha.
+- **Não clique em nenhuma ação do menu.**''',
+'''- Sem linhas → INCONCLUSIVO. Sem coluna de ações → NAO_APLICA (isso é a TC-16).'''),
+
 'TC-08': ('Filtros', "Botão/menu 'Filtros salvos' presente.",
 '''- O botão "Filtros salvos" existe na barra de filtros **e está 100% visível** nos 4 zooms (o defeito do relatório
   era ele cortado em "Filtros sal" a 100%). Meça com `medir-corte.js` (`TEXTO` = `Filtros salvos`): `pctCortado` = 0.
@@ -77,8 +143,7 @@ AG = {
   e campos agrupados em seções com título (Dados Gerais, Período, Produto, Mais filtros…).
 - Digitar no "Buscar filtros" filtra os campos. X fecha o painel. Nenhum campo do painel cortado nos 4 zooms
   (o relatório tinha `Período Inclusão` cortado no painel).''',
-'''- Rodapé "Limpar/Aplicar" × "Limpar filtros/Consultar" é a TC-11, desconsiderada (já corrigida no VRUI): não julgue.
-- A ordem dos campos é a TC-12, desconsiderada: não julgue.'''),
+'''- Rodapé do painel é a TC-11 e a ordem dos campos é a TC-12: têm validador próprio; aqui só a estrutura.'''),
 
 'TC-13': ('Cards Totalizadores', 'Opcionais; quando presentes, no máximo 6 e posicionados entre os Filtros e a área de Resultados.',
 '''- Sem cards → NAO_APLICA.
@@ -95,7 +160,7 @@ AG = {
   estado inicial. Teste sempre por URL direta/recarga.'''),
 
 'TC-18': ('Data Table', "Sem paginação tradicional (lazy loading); rodapé com indicador 'X de Y' de itens carregados.",
-'''- Desconsiderada em telas com `datatable-tree` (árvore): responda DESCONSIDERADA se a grade for árvore.
+'''- Vale também para grade em árvore (`datatable-tree`): o `X de Y` conta os itens carregados.
 - Consulte com filtros que tragam mais linhas que um lote (preencha só obrigatórios, com o período mais largo aceito).
 - Sem paginador numérico. Rodapé mostra `X de Y`. Role a grade até o fim: `X` cresce e nunca passa `Y`; sem linhas
   duplicadas entre lotes (compare a 1ª coluna do fim do lote 1 com o começo do lote 2).''',
@@ -103,7 +168,7 @@ AG = {
   dependam de dados do stag.'''),
 
 'TC-19': ('Data Table', "Botão de reload (ícone circular) ao lado do indicador 'X de Y'.",
-'''- Desconsiderada em telas com `datatable-tree`: responda DESCONSIDERADA se a grade for árvore.
+'''- Vale também para grade em árvore (`datatable-tree`).
 - Depois de consultar, o rodapé tem um botão de recarregar ao lado de `X de Y`, visível nos 4 zooms.
 - Clicar (seguro) refaz a consulta com os mesmos filtros: há nova requisição em `browser_network_requests` e o
   `Y` continua igual.''',

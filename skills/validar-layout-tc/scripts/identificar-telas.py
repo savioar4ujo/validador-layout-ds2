@@ -173,7 +173,7 @@ def main():
         pend = []
         for aid in t['achados']:
             at = achados[aid]
-            pend += [c for c, v in at['tcs'].items() if v['status'].startswith('❌') and not v['desconsiderada']]
+            pend += [c for c, v in at['tcs'].items() if v['status'].startswith('❌')]
             if any(c['severidade'] in ('Crítica', 'Alta') and c['local'] in ('ok', 'par') for c in at['cortes']):
                 pend.append('cortes')
         t['pendenciasRelatorio'] = sorted(set(pend))
