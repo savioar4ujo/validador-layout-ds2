@@ -49,7 +49,7 @@ do Claude (a skill para e pede). Com Node, o navegador abre na tela e você loga
 No Claude Code:
 
 ```
-/plugin marketplace add vrsoftbr/validador-layout-ds2
+/plugin marketplace add savioar4ujo/validador-layout-ds2
 /plugin install validador-layout-ds2@vrsoftbr-validador-layout
 ```
 
