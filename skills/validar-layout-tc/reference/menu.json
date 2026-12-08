@@ -1,0 +1,4667 @@
+{
+ "fonte": {
+  "VRMasterAPIUsuario": "origin/main e0de6995 (src/models/data-permissions.ts)",
+  "vrl-enum": "1.6.7",
+  "VRSuper": "origin/main 352ec12ced (traduções)",
+  "gerado": "2026-12-08"
+ },
+ "telas": [
+  {
+   "formulario": null,
+   "modulo": "Início",
+   "menu": "Início",
+   "menuEn": "Home",
+   "rota": "/dashboard",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.DASHBOARD"
+   ]
+  },
+  {
+   "formulario": 6007,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Agenda Fornecedor",
+   "menuEn": "Administrative > Supplier Schedule",
+   "rota": "/administrativo/agenda-fornecedor",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-agenda-fornecedor"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "FORM.AGENDA-FORNECEDOR"
+   ]
+  },
+  {
+   "formulario": 7000,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Precificação > Acerto de Custo",
+   "menuEn": "Administrative > Pricing > Cost Settlement",
+   "rota": "/administrativo/precificacao/acerto-custo",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-precificacao-acerto-de-custo"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.PRECIFICACAO",
+    "FORM.ACERTO-CUSTO"
+   ]
+  },
+  {
+   "formulario": 7001,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Precificação > Administração de Preço",
+   "menuEn": "Administrative > Pricing > Price Management",
+   "rota": "/administrativo/precificacao/administracao-precos",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-precificacao-administracao-de-preco"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.PRECIFICACAO",
+    "FORM.ADMINISTRACAO-PRECO"
+   ]
+  },
+  {
+   "formulario": 7009,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Precificação > Calculadora de Preço",
+   "menuEn": "Administrative > Pricing > Price Calculator",
+   "rota": "/administrativo/precificacao/calculadora-preco",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.PRECIFICACAO",
+    "FORM.CALCULADORA-PRECO"
+   ]
+  },
+  {
+   "formulario": 7002,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Precificação > Histórico de Preço",
+   "menuEn": "Administrative > Pricing > Price History",
+   "rota": "/administrativo/precificacao/historico-preco",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-precificacao-historico-de-preco"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.PRECIFICACAO",
+    "FORM.HISTORICO-PRECO"
+   ]
+  },
+  {
+   "formulario": 7003,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Precificação > Revisão de Preço",
+   "menuEn": "Administrative > Pricing > Price Review",
+   "rota": "/administrativo/precificacao/revisao-preco",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-precificacao-revisao-de-preco"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.PRECIFICACAO",
+    "FORM.REVISAO-PRECO"
+   ]
+  },
+  {
+   "formulario": 7004,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Precificação > Administração de Preço Reduzida",
+   "menuEn": "Administrative > Pricing > Reduced Price Management",
+   "rota": "/administrativo/precificacao/administracao-preco-imediata",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-precificacao-administracao-de-preco-reduzida"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.PRECIFICACAO",
+    "FORM.ADMINISTRACAO-PRECO-IMEDIATA"
+   ]
+  },
+  {
+   "formulario": 7007,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Precificação > Arredondamento e Intervalo",
+   "menuEn": "Administrative > Pricing > Rounding and Interval",
+   "rota": "/administrativo/precificacao/parametro-arredondamento",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-precificacao-arredondamento-e-intervalo"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.PRECIFICACAO",
+    "FORM.ARREDONDAMENTO-INTERVALO"
+   ]
+  },
+  {
+   "formulario": 7006,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Gestão de Ofertas > Oferta",
+   "menuEn": "Administrative > Offer Management > Offer",
+   "rota": "/administrativo/gestao-ofertas/ofertas",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.GESTAO-OFERTAS",
+    "FORM.OFERTA"
+   ]
+  },
+  {
+   "formulario": 7010,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Gestão de Ofertas > Simulação de Oferta",
+   "menuEn": "Administrative > Offer Management > Offer Simulation",
+   "rota": "/administrativo/gestao-ofertas/simulacao-oferta",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.GESTAO-OFERTAS",
+    "FORM.SIMULACAO-OFERTA"
+   ]
+  },
+  {
+   "formulario": 7005,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Gestão de Ofertas > Tipo de Oferta",
+   "menuEn": "Administrative > Offer Management > Offer Type",
+   "rota": "/administrativo/gestao-ofertas/tipo-oferta",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.GESTAO-OFERTAS",
+    "FORM.TIPO-OFERTA"
+   ]
+  },
+  {
+   "formulario": 11011,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Consultas Administrativas > Venda PDV",
+   "menuEn": "Administrative > Administrative Queries > POS Sales",
+   "rota": "/administrativo/consultas-administrativas/consulta-venda-pdv",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-consultas-administrativas-venda-pdv"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.CONSULTAS-ADMINISTRATIVAS",
+    "FORM.VENDA-PDV"
+   ]
+  },
+  {
+   "formulario": 11013,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Consultas Administrativas > Venda ABC",
+   "menuEn": "Administrative > Administrative Queries > ABC Sales",
+   "rota": "/administrativo/consultas-administrativas/consulta-venda-abc",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-consultas-administrativas-venda-abc"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.CONSULTAS-ADMINISTRATIVAS",
+    "FORM.VENDA-ABC"
+   ]
+  },
+  {
+   "formulario": 11012,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Consultas Administrativas > Venda Período",
+   "menuEn": "Administrative > Administrative Queries > Sales Period",
+   "rota": "/administrativo/consultas-administrativas/consulta-venda-periodo",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-consultas-administrativas-venda-periodo"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.CONSULTAS-ADMINISTRATIVAS",
+    "FORM.VENDA-PERIODO"
+   ]
+  },
+  {
+   "formulario": 11019,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Consultas Administrativas > Consulta Venda Kit",
+   "menuEn": "Administrative > Administrative Queries > Kit Sales Query",
+   "rota": "/administrativo/consultas-administrativas/consulta-venda-kit",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-consultas-administrativas-consulta-venda-kit"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.CONSULTAS-ADMINISTRATIVAS",
+    "FORM.CONSULTA-VENDA-KIT"
+   ]
+  },
+  {
+   "formulario": 11020,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Consultas Administrativas > Consulta de Entrada e Saída",
+   "menuEn": "Administrative > Administrative Queries > Entry and Exit Query",
+   "rota": "/administrativo/consultas-administrativas/consulta-entrada-saida",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.CONSULTAS-ADMINISTRATIVAS",
+    "FORM.CONSULTA-ENTRADA-SAIDA"
+   ]
+  },
+  {
+   "formulario": 11017,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Consultas Administrativas > Gerenciamento por Categoria",
+   "menuEn": "Administrative > Administrative Queries > Management by Category",
+   "rota": "/administrativo/consultas-administrativas/consulta-gerenciamento-categoria",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-consultas-administrativas-gerenciamento-por-categoria"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.CONSULTAS-ADMINISTRATIVAS",
+    "FORM.CONSULTA-GERENCIAMENTO-CATEGORIA"
+   ]
+  },
+  {
+   "formulario": 11014,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Consultas Administrativas > Consulta Comparativo de Vendas",
+   "menuEn": "Administrative > Administrative Queries > Sales Comparison",
+   "rota": "/administrativo/consultas-administrativas/consulta-venda-comparativo",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-consultas-administrativas-consulta-comparativo-de-vendas"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.CONSULTAS-ADMINISTRATIVAS",
+    "FORM.CONSULTA-VENDA-COMPARATIVO"
+   ]
+  },
+  {
+   "formulario": 11016,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Consultas Administrativas > Consulta de Venda Promoção",
+   "menuEn": "Administrative > Administrative Queries > Promotion Sales Query",
+   "rota": "/administrativo/consultas-administrativas/consulta-venda-promocao",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-consultas-administrativas-consulta-de-venda-promocao"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.CONSULTAS-ADMINISTRATIVAS",
+    "FORM.CONSULTA-VENDA-PROMOCAO"
+   ]
+  },
+  {
+   "formulario": 11018,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Consultas Administrativas > Balancete de Vendas",
+   "menuEn": "Administrative > Administrative Queries > Sales Balance",
+   "rota": "/administrativo/consultas-administrativas/balancete-vendas",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-consultas-administrativas-balancete-de-vendas"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.CONSULTAS-ADMINISTRATIVAS",
+    "FORM.BALANCETE-VENDAS"
+   ]
+  },
+  {
+   "formulario": 11015,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Consultas Administrativas > Balancete Sintético",
+   "menuEn": "Administrative > Administrative Queries > Synthetic Balance",
+   "rota": "/administrativo/consultas-administrativas/balancete-sintetico",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-consultas-administrativas-balancete-sintetico"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.CONSULTAS-ADMINISTRATIVAS",
+    "FORM.BALANCETE-SINTETICO"
+   ]
+  },
+  {
+   "formulario": 3003,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Consultas Administrativas > Inconsistência de Vendas",
+   "menuEn": "Administrative > Administrative Queries > Sales Inconsistency",
+   "rota": "/administrativo/consultas-administrativas/inconsistencia-vendas",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-consultas-administrativas-inconsistencia-de-vendas"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.CONSULTAS-ADMINISTRATIVAS",
+    "FORM.INCONSISTENCIA-VENDAS"
+   ]
+  },
+  {
+   "formulario": 11002,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Consultas Administrativas > Produto sem Venda",
+   "menuEn": "Administrative > Administrative Queries > Product Not Sold",
+   "rota": "/administrativo/consultas-administrativas/produto-sem-venda",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-consultas-administrativas-produto-sem-venda"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.CONSULTAS-ADMINISTRATIVAS",
+    "FORM.PRODUTO-SEM-VENDA"
+   ]
+  },
+  {
+   "formulario": 15006,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Consultas Administrativas > Análise de Promoções",
+   "menuEn": "Administrative > Administrative Queries > Sales Analysis",
+   "rota": "/administrativo/consultas-administrativas/analise-promocoes",
+   "paises": [
+    "BR",
+    "PY"
+   ],
+   "achados": [
+    "administrativo-consultas-administrativas-analise-de-promocoes"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.CONSULTAS-ADMINISTRATIVAS",
+    "FORM.ANALISE-PROMOCÕES"
+   ]
+  },
+  {
+   "formulario": 11005,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Consultas Administrativas > Produto Mais/Menos Vendido",
+   "menuEn": "Administrative > Administrative Queries > Most/Least Sold Product",
+   "rota": "/administrativo/consultas-administrativas/produto-mais-menos-vendido",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-consultas-administrativas-produto-mais-menos-vendido"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.CONSULTAS-ADMINISTRATIVAS",
+    "FORM.PRODUTO-MAIS-MENOS-VENDIDO"
+   ]
+  },
+  {
+   "formulario": 11009,
+   "modulo": "Administrativo",
+   "menu": "Administrativo > Consultas Administrativas > Venda Conjugada",
+   "menuEn": "Administrative > Administrative Queries > Combined Sale",
+   "rota": "/administrativo/consultas-administrativas/venda-conjugada",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "administrativo-consultas-administrativas-venda-conjugada"
+   ],
+   "chaves": [
+    "MENU.ADMINISTRATIVO",
+    "SUB-MENU.CONSULTAS-ADMINISTRATIVAS",
+    "FORM.VENDA-CONJUGADA"
+   ]
+  },
+  {
+   "formulario": 1000,
+   "modulo": "Cadastro",
+   "menu": "Cadastro > Pessoa",
+   "menuEn": "Record > Person",
+   "rota": "/operacao/pessoa",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "cadastro-pessoa"
+   ],
+   "chaves": [
+    "MENU.OPERACOES",
+    "FORM.PESSOA"
+   ]
+  },
+  {
+   "formulario": 1001,
+   "modulo": "Cadastro",
+   "menu": "Cadastro > Produto",
+   "menuEn": "Record > Product",
+   "rota": "/operacao/produto",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "cadastro-produto"
+   ],
+   "chaves": [
+    "MENU.OPERACOES",
+    "FORM.PRODUTO"
+   ]
+  },
+  {
+   "formulario": 1002,
+   "modulo": "Cadastro",
+   "menu": "Cadastro > Marca",
+   "menuEn": "Record > Brand",
+   "rota": "/operacao/marca",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "cadastro-marca"
+   ],
+   "chaves": [
+    "MENU.OPERACOES",
+    "FORM.MARCA"
+   ]
+  },
+  {
+   "formulario": 1016,
+   "modulo": "Cadastro",
+   "menu": "Cadastro > Operador Balança",
+   "menuEn": "Record > Scale Operator",
+   "rota": "/operacao/operador-balanca",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "cadastro-operador-balanca"
+   ],
+   "chaves": [
+    "MENU.OPERACOES",
+    "FORM.OPERADOR-BALANCA"
+   ]
+  },
+  {
+   "formulario": 1003,
+   "modulo": "Cadastro",
+   "menu": "Cadastro > Família Produto",
+   "menuEn": "Record > Product Family",
+   "rota": "/operacao/familia-produto",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "cadastro-familia-produto"
+   ],
+   "chaves": [
+    "MENU.OPERACOES",
+    "FORM.FAMILIA-PRODUTO"
+   ]
+  },
+  {
+   "formulario": 1009,
+   "modulo": "Cadastro",
+   "menu": "Cadastro > Listagem Produto",
+   "menuEn": "Record > Product Listing",
+   "rota": "/operacao/listagem-produto",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "cadastro-listagem-produto"
+   ],
+   "chaves": [
+    "MENU.OPERACOES",
+    "FORM.LISTAGEM-PRODUTO"
+   ]
+  },
+  {
+   "formulario": 1011,
+   "modulo": "Cadastro",
+   "menu": "Cadastro > Produto Similar",
+   "menuEn": "Record > Similar Product",
+   "rota": "/operacao/produto-similar",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "cadastro-produto-similar"
+   ],
+   "chaves": [
+    "MENU.OPERACOES",
+    "FORM.PRODUTO-SIMILAR"
+   ]
+  },
+  {
+   "formulario": 1006,
+   "modulo": "Cadastro",
+   "menu": "Cadastro > Mercadológico",
+   "menuEn": "Record > Product Rating",
+   "rota": "/operacao/classificacao-produto",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "cadastro-mercadologico"
+   ],
+   "chaves": [
+    "MENU.OPERACOES",
+    "FORM.CLASSIFICACAO-PRODUTO"
+   ]
+  },
+  {
+   "formulario": 1008,
+   "modulo": "Cadastro",
+   "menu": "Cadastro > Tabela Nutricional",
+   "menuEn": "Record > Nutritional Table",
+   "rota": "/operacao/tabela-nutricional",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "cadastro-tabela-nutricional"
+   ],
+   "chaves": [
+    "MENU.OPERACOES",
+    "FORM.TABELA-NUTRICIONAL"
+   ]
+  },
+  {
+   "formulario": 1010,
+   "modulo": "Cadastro",
+   "menu": "Cadastro > Calendário Local",
+   "menuEn": "Record > Local Calendar",
+   "rota": "/operacao/calendario-local",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "cadastro-calendario-local"
+   ],
+   "chaves": [
+    "MENU.OPERACOES",
+    "FORM.CALENDARIO-LOCAL"
+   ]
+  },
+  {
+   "formulario": 1014,
+   "modulo": "Cadastro",
+   "menu": "Cadastro > Receita Balança Toledo",
+   "menuEn": "Record > Toledo Scale Recipe",
+   "rota": "/operacao/receita-balanca-toledo",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "cadastro-receita-balanca-toledo"
+   ],
+   "chaves": [
+    "MENU.OPERACOES",
+    "FORM.RECEITA-BALANCA-TOLEDO"
+   ]
+  },
+  {
+   "formulario": 1015,
+   "modulo": "Cadastro",
+   "menu": "Cadastro > Receita Balança Filizola",
+   "menuEn": "Record > Filizola Scale Recipe",
+   "rota": "/operacao/receita-balanca-filizola",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "cadastro-receita-balanca-filizola"
+   ],
+   "chaves": [
+    "MENU.OPERACOES",
+    "FORM.RECEITA-BALANCA-FILIZOLA"
+   ]
+  },
+  {
+   "formulario": 1012,
+   "modulo": "Cadastro",
+   "menu": "Cadastro > Usuário Portal Fornecedor",
+   "menuEn": "Record > Supplier Portal User",
+   "rota": "/operacao/usuario-portal-fornecedor",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "cadastro-usuario-portal-fornecedor"
+   ],
+   "chaves": [
+    "MENU.OPERACOES",
+    "FORM.USUARIO-PORTAL-FORNECEDOR"
+   ]
+  },
+  {
+   "formulario": 1005,
+   "modulo": "Estoque",
+   "menu": "Estoque > Cadastro > Local de Estoque",
+   "menuEn": "Inventory > Registration > Stock Location",
+   "rota": "/estoque/cadastro/local-estoque",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "SUB-MENU.CADASTROS",
+    "FORM.LOCAIS-ESTOQUE"
+   ]
+  },
+  {
+   "formulario": 1007,
+   "modulo": "Estoque",
+   "menu": "Estoque > Cadastro > Tipo de Movimentação",
+   "menuEn": "Inventory > Registration > Transaction Type",
+   "rota": "/estoque/cadastro/tipo-movimentacao",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "SUB-MENU.CADASTROS",
+    "FORM.TIPO-MOVIMENTACAO"
+   ]
+  },
+  {
+   "formulario": 1004,
+   "modulo": "Estoque",
+   "menu": "Estoque > Cadastro > Motivo",
+   "menuEn": "Inventory > Registration > Reason",
+   "rota": "/estoque/cadastro/motivo",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "SUB-MENU.CADASTROS",
+    "FORM.MOTIVO"
+   ]
+  },
+  {
+   "formulario": 1013,
+   "modulo": "Estoque",
+   "menu": "Estoque > Cadastro > Layout de Coletor",
+   "menuEn": "Inventory > Registration > Collector Layout",
+   "rota": "/estoque/cadastro/layout-coletor",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "SUB-MENU.CADASTROS",
+    "FORM.LAYOUT-COLETOR"
+   ]
+  },
+  {
+   "formulario": 2000,
+   "modulo": "Estoque",
+   "menu": "Estoque > Movimentação de Estoque",
+   "menuEn": "Inventory > Inventory Movement",
+   "rota": "/estoque/movimentacao-estoque",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "FORM.MOVIMENTACAO-ESTOQUE"
+   ]
+  },
+  {
+   "formulario": 6004,
+   "modulo": "Estoque",
+   "menu": "Estoque > Solicitação de Produto",
+   "menuEn": "Inventory > Product Request",
+   "rota": "/estoque/solicitacao-compra",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "FORM.SOLICITACAO-COMPRA"
+   ]
+  },
+  {
+   "formulario": 2002,
+   "modulo": "Estoque",
+   "menu": "Estoque > Balanço",
+   "menuEn": "Inventory > Swing",
+   "rota": "/estoque/balanco",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "FORM.BALANCO"
+   ]
+  },
+  {
+   "formulario": 2003,
+   "modulo": "Estoque",
+   "menu": "Estoque > Congelamento de Estoque",
+   "menuEn": "Inventory > Stock Freezing",
+   "rota": "/estoque/congelamento-estoque",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "FORM.CONGELAMENTO-ESTOQUE"
+   ]
+  },
+  {
+   "formulario": 2004,
+   "modulo": "Estoque",
+   "menu": "Estoque > Decomposição de Produto",
+   "menuEn": "Inventory > Product Decomposition",
+   "rota": "/estoque/decomposicao-produto",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "FORM.DECOMPOSICAO-PRODUTO"
+   ]
+  },
+  {
+   "formulario": 2001,
+   "modulo": "Estoque",
+   "menu": "Estoque > Transformação",
+   "menuEn": "Inventory > To Transform",
+   "rota": "/estoque/transformar",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "FORM.TRANSFORMAR"
+   ]
+  },
+  {
+   "formulario": 2005,
+   "modulo": "Estoque",
+   "menu": "Estoque > Produção",
+   "menuEn": "Inventory > Production",
+   "rota": "/estoque/producao",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "FORM.PRODUCAO"
+   ]
+  },
+  {
+   "formulario": 6006,
+   "modulo": "Estoque",
+   "menu": "Estoque > Análise Solicitação de Produto",
+   "menuEn": "Inventory > Product Request Analysis",
+   "rota": "/estoque/analise-solicitacao-compra",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "FORM.ANALISE-SOLICITACAO-COMPRA"
+   ]
+  },
+  {
+   "formulario": 2008,
+   "modulo": "Estoque",
+   "menu": "Estoque > Controle de Validade",
+   "menuEn": "Inventory > Expiration Date Control",
+   "rota": "/estoque/controle-validade",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "FORM.CONTROLE-VALIDADE"
+   ]
+  },
+  {
+   "formulario": 3004,
+   "modulo": "Estoque",
+   "menu": "Estoque > Relatório > Entrada e Saída",
+   "menuEn": "Inventory > Report > Entry and Exit",
+   "rota": "/estoque/relatorio/entrada-saida",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "SUB-MENU.RELATORIOS",
+    "FORM.ENTRADA-SAIDA"
+   ]
+  },
+  {
+   "formulario": 3001,
+   "modulo": "Estoque",
+   "menu": "Estoque > Relatório > Extrato de Movimentação",
+   "menuEn": "Inventory > Report > Transaction Statement",
+   "rota": "/estoque/relatorio/extrato-movimentacao",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "SUB-MENU.RELATORIOS",
+    "FORM.EXTRATO-MOVIMENTACAO"
+   ]
+  },
+  {
+   "formulario": 3000,
+   "modulo": "Estoque",
+   "menu": "Estoque > Relatório > Posição de Estoque",
+   "menuEn": "Inventory > Report > Stock Position",
+   "rota": "/estoque/relatorio/posicao-estoque",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "SUB-MENU.RELATORIOS",
+    "FORM.POSICAO-ESTOQUE"
+   ]
+  },
+  {
+   "formulario": 3005,
+   "modulo": "Estoque",
+   "menu": "Estoque > Relatório > Gerenciamento de Estoque DDV",
+   "menuEn": "Inventory > Report > Inventory Management DOS",
+   "rota": "/estoque/relatorio/gerenciamento-estoque-ddv",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "SUB-MENU.RELATORIOS",
+    "FORM.GERENCIAMENTO-ESTOQUE-DDV"
+   ]
+  },
+  {
+   "formulario": 3006,
+   "modulo": "Estoque",
+   "menu": "Estoque > Relatório > Comparativo de Estoque entre Lojas",
+   "menuEn": "Inventory > Report > Store Inventory Comparison",
+   "rota": "/estoque/relatorio/comparativo-estoque-entre-lojas",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "SUB-MENU.RELATORIOS",
+    "FORM.COMPARATIVO-ESTOQUE-ENTRE-LOJAS"
+   ]
+  },
+  {
+   "formulario": 3007,
+   "modulo": "Estoque",
+   "menu": "Estoque > Relatório > Comparativo de Balanço",
+   "menuEn": "Inventory > Report > Balance Comparison",
+   "rota": "/estoque/relatorio/comparativo-balanco",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "SUB-MENU.RELATORIOS",
+    "FORM.COMPARATIVO-BALANCO"
+   ]
+  },
+  {
+   "formulario": 3008,
+   "modulo": "Estoque",
+   "menu": "Estoque > Relatório > Acompanhamento de Estoque",
+   "menuEn": "Inventory > Report > Stock Monitoring",
+   "rota": "/estoque/relatorio/acompanhamento-estoque",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "SUB-MENU.RELATORIOS",
+    "FORM.ACOMPANHAMENTO-ESTOQUE"
+   ]
+  },
+  {
+   "formulario": 40005,
+   "modulo": "Estoque",
+   "menu": "Estoque > Zera Estoque",
+   "menuEn": "Inventory > Clear Stock",
+   "rota": "/estoque/zera-estoque",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "FORM.ZERA-ESTOQUE"
+   ]
+  },
+  {
+   "formulario": 40007,
+   "modulo": "Estoque",
+   "menu": "Estoque > Kit/Cesta Básica",
+   "menuEn": "Inventory > Kit/Basket of Staples",
+   "rota": "/estoque/kit",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "FORM.KIT"
+   ]
+  },
+  {
+   "formulario": 40014,
+   "modulo": "Estoque",
+   "menu": "Estoque > Perda e Quebra",
+   "menuEn": "Inventory > Loss and Breakage",
+   "rota": "/estoque/perda-quebra",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "FORM.PERDA-QUEBRA"
+   ]
+  },
+  {
+   "formulario": 40017,
+   "modulo": "Estoque",
+   "menu": "Estoque > Uso e Consumo",
+   "menuEn": "Inventory > Use and Consumption",
+   "rota": "/estoque/uso-consumo",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "FORM.USO-CONSUMO"
+   ]
+  },
+  {
+   "formulario": 2009,
+   "modulo": "Estoque",
+   "menu": "Estoque > Agrupamento de Balanço",
+   "menuEn": "Inventory > Inventory Count Grouping",
+   "rota": "/estoque/agrupamento-balanco",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "FORM.AGRUPAMENTO-BALANCO"
+   ]
+  },
+  {
+   "formulario": 40015,
+   "modulo": "Estoque",
+   "menu": "Estoque > Divergências de Importação de Arquivo",
+   "menuEn": "Inventory > File Import Discrepancies",
+   "rota": "/estoque/divergencia-importacao-arquivo",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.ESTOQUE",
+    "FORM.DIVERGENCIA-IMPORTACAO-ARQUIVO"
+   ]
+  },
+  {
+   "formulario": 40002,
+   "modulo": "Logística",
+   "menu": "Logística > Cadastro > Motorista",
+   "menuEn": "Logistics > Registration > Driver",
+   "rota": "/logistica/cadastro/motorista",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.LOGISTICA",
+    "SUB-MENU.CADASTROS",
+    "COMMONS.MOTORISTA"
+   ]
+  },
+  {
+   "formulario": 40001,
+   "modulo": "Logística",
+   "menu": "Logística > Cadastro > Posto",
+   "menuEn": "Logistics > Registration > Fuel Station",
+   "rota": "/logistica/cadastro/posto",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.LOGISTICA",
+    "SUB-MENU.CADASTROS",
+    "FORM.POSTO"
+   ]
+  },
+  {
+   "formulario": 40003,
+   "modulo": "Logística",
+   "menu": "Logística > Cadastro > Veículo",
+   "menuEn": "Logistics > Registration > Vehicle",
+   "rota": "/logistica/cadastro/veiculo",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.LOGISTICA",
+    "SUB-MENU.CADASTROS",
+    "COMMONS.VEICULO"
+   ]
+  },
+  {
+   "formulario": 40004,
+   "modulo": "Logística",
+   "menu": "Logística > Cadastro > Área de Armazenagem",
+   "menuEn": "Logistics > Registration > Storage Area",
+   "rota": "/logistica/cadastro/area-armazenagem",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.LOGISTICA",
+    "SUB-MENU.CADASTROS",
+    "FORM.AREA-ARMAZENAGEM"
+   ]
+  },
+  {
+   "formulario": 40011,
+   "modulo": "Logística",
+   "menu": "Logística > Cadastro > Tipo de Despesa de Veículo",
+   "menuEn": "Logistics > Registration > Vehicle Expense Type",
+   "rota": "/logistica/cadastro/tipo-despesa",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.LOGISTICA",
+    "SUB-MENU.CADASTROS",
+    "COMMONS.TIPO-DESPESA"
+   ]
+  },
+  {
+   "formulario": 40000,
+   "modulo": "Logística",
+   "menu": "Logística > Carga",
+   "menuEn": "Logistics > Load",
+   "rota": "/logistica/carga",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.LOGISTICA",
+    "FORM.CARGA"
+   ]
+  },
+  {
+   "formulario": 40006,
+   "modulo": "Logística",
+   "menu": "Logística > Romaneio",
+   "menuEn": "Logistics > Shipping Manifest",
+   "rota": "/logistica/romaneio",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.LOGISTICA",
+    "FORM.ROMANEIO"
+   ]
+  },
+  {
+   "formulario": 40008,
+   "modulo": "Logística",
+   "menu": "Logística > Controle de Frota > Abastecimento",
+   "menuEn": "Logistics > Fleet Management > Refueling",
+   "rota": "/logistica/controle-frota/abastecimento",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.LOGISTICA",
+    "SUB-MENU.CONTROLE-FROTA",
+    "FORM.ABASTECIMENTO"
+   ]
+  },
+  {
+   "formulario": 40009,
+   "modulo": "Logística",
+   "menu": "Logística > Controle de Frota > Reserva de Veículo",
+   "menuEn": "Logistics > Fleet Management > Vehicle Reservation",
+   "rota": "/logistica/controle-frota/reserva-veiculo",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.LOGISTICA",
+    "SUB-MENU.CONTROLE-FROTA",
+    "FORM.RESERVA-VEICULO"
+   ]
+  },
+  {
+   "formulario": 40010,
+   "modulo": "Logística",
+   "menu": "Logística > Controle de Frota > Lançamento de Despesa",
+   "menuEn": "Logistics > Fleet Management > Expense Entry",
+   "rota": "/logistica/controle-frota/lancamento-despesa",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.LOGISTICA",
+    "SUB-MENU.CONTROLE-FROTA",
+    "FORM.LANCAMENTO-DESPESA"
+   ]
+  },
+  {
+   "formulario": 50000,
+   "modulo": "Logística",
+   "menu": "Logística > Relatório > Produto Sem Giro",
+   "menuEn": "Logistics > Report > Non-Moving Products",
+   "rota": "/logistica/relatorio/produto-sem-giro",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.LOGISTICA",
+    "SUB-MENU.RELATORIOS",
+    "FORM.PRODUTO-SEM-GIRO"
+   ]
+  },
+  {
+   "formulario": 6000,
+   "modulo": "Compra",
+   "menu": "Compra > Pedido de Compra",
+   "menuEn": "Shopping > Purchase order",
+   "rota": "/compra/pedido-compra",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-pedido-de-compra"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "FORM.PEDIDO-COMPRA"
+   ]
+  },
+  {
+   "formulario": 6002,
+   "modulo": "Compra",
+   "menu": "Compra > Sugestão de Compra",
+   "menuEn": "Shopping > Purchase Recommendation Report",
+   "rota": "/compra/sugestao-compra",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-sugestao-de-compra"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "FORM.SUGESTAO-COMPRA"
+   ]
+  },
+  {
+   "formulario": 6003,
+   "modulo": "Compra",
+   "menu": "Compra > Cotação Fornecedor",
+   "menuEn": "Shopping > Supplier Quote",
+   "rota": "/compra/cotacao-fornecedor",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-cotacao-fornecedor"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "FORM.COTACAO-FORNECEDOR"
+   ]
+  },
+  {
+   "formulario": 6005,
+   "modulo": "Compra",
+   "menu": "Compra > Análise Cotação Fornecedor",
+   "menuEn": "Shopping > Supplier Quote Analysis",
+   "rota": "/compra/analise-cotacao-fornecedor",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-analise-cotacao-fornecedor"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "FORM.ANALISE-COTACAO-FORNECEDOR"
+   ]
+  },
+  {
+   "formulario": 7008,
+   "modulo": "Compra",
+   "menu": "Compra > Pesquisa > Lançamento",
+   "menuEn": "Shopping > Survey > Entry",
+   "rota": "/compra/pesquisa/lancamento",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-pesquisa-lancamento"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "SUB-MENU.PESQUISA",
+    "FORM.LANCAMENTO-PESQUISA"
+   ]
+  },
+  {
+   "formulario": 8000,
+   "modulo": "Compra",
+   "menu": "Compra > Cadastro > Divisão de Fornecedor",
+   "menuEn": "Shopping > Registration > Supplier Division",
+   "rota": "/compra/cadastro/divisao-fornecedor",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-cadastro-divisao-de-fornecedor"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "SUB-MENU.CADASTROS",
+    "FORM.DIVISAO-FORNECEDOR"
+   ]
+  },
+  {
+   "formulario": 8001,
+   "modulo": "Compra",
+   "menu": "Compra > Cadastro > Tabela de Fornecedor",
+   "menuEn": "Shopping > Registration > Supplier Table",
+   "rota": "/compra/cadastro/tabela-fornecedor",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-cadastro-tabela-de-fornecedor"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "SUB-MENU.CADASTROS",
+    "FORM.TABELA-FORNECEDOR"
+   ]
+  },
+  {
+   "formulario": 8002,
+   "modulo": "Compra",
+   "menu": "Compra > Cadastro > Família de Fornecedor",
+   "menuEn": "Shopping > Registration > Supplier Family",
+   "rota": "/compra/cadastro/familia-fornecedor",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-cadastro-familia-de-fornecedor"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "SUB-MENU.CADASTROS",
+    "FORM.FAMILIA-FORNECEDOR"
+   ]
+  },
+  {
+   "formulario": 8003,
+   "modulo": "Compra",
+   "menu": "Compra > Cadastro > Grupo Preço",
+   "menuEn": "Shopping > Registration > Group Price",
+   "rota": "/compra/cadastro/grupo-preco",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-cadastro-grupo-preco"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "SUB-MENU.CADASTROS",
+    "FORM.GRUPO-PRECO"
+   ]
+  },
+  {
+   "formulario": 8004,
+   "modulo": "Compra",
+   "menu": "Compra > Cadastro > Tabela de Preço Fornecedor",
+   "menuEn": "Shopping > Registration > Supplier Price List",
+   "rota": "/compra/cadastro/tabela-preco-fornecedor",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-cadastro-tabela-de-preco-fornecedor"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "SUB-MENU.CADASTROS",
+    "FORM.TABELA-PRECO-FORNECEDOR"
+   ]
+  },
+  {
+   "formulario": 8005,
+   "modulo": "Compra",
+   "menu": "Compra > Cadastro > Controle de Orçamento",
+   "menuEn": "Shopping > Registration > Budget Control",
+   "rota": "/compra/cadastro/controle-orcamento",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-cadastro-controle-de-orcamento"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "SUB-MENU.CADASTROS",
+    "FORM.CONTROLE-ORCAMENTO"
+   ]
+  },
+  {
+   "formulario": 8006,
+   "modulo": "Compra",
+   "menu": "Compra > Cadastro > Listagem Fornecedor",
+   "menuEn": "Shopping > Registration > Supplier Listing",
+   "rota": "/compra/cadastro/listagem-fornecedor",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-cadastro-listagem-fornecedor"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "SUB-MENU.CADASTROS",
+    "FORM.LISTAGEM-FORNECEDOR"
+   ]
+  },
+  {
+   "formulario": 9000,
+   "modulo": "Compra",
+   "menu": "Compra > Pendência > Análise e Negociação de Troca",
+   "menuEn": "Shopping > Pendency > Exchange Analysis and Trading",
+   "rota": "/compra/pendencia/analise-negociacao",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-pendencia-analise-e-negociacao-de-troca"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "SUB-MENU.PENDENCIA",
+    "FORM.ANALISE-NEGOCIACAO"
+   ]
+  },
+  {
+   "formulario": 6008,
+   "modulo": "Compra",
+   "menu": "Compra > Pendência > Pendência de Compra",
+   "menuEn": "Shopping > Pendency > Purchase Pending",
+   "rota": "/compra/pendencia/consulta-pendencia-compra",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-pendencia-pendencia-de-compra"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "SUB-MENU.PENDENCIA",
+    "FORM.PENDENCIA-COMPRA"
+   ]
+  },
+  {
+   "formulario": 37000,
+   "modulo": "Compra",
+   "menu": "Compra > Relatório > Análise de Compra e Venda",
+   "menuEn": "Shopping > Report > Purchase and Sale Analysis",
+   "rota": "/compra/relatorio/analise-compra-venda",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-relatorio-analise-de-compra-e-venda"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "SUB-MENU.RELATORIOS",
+    "FORM.ANALISE-COMPRA-VENDA"
+   ]
+  },
+  {
+   "formulario": 37001,
+   "modulo": "Compra",
+   "menu": "Compra > Relatório > Análise de Compra",
+   "menuEn": "Shopping > Report > Purchase Analysis",
+   "rota": "/compra/relatorio/analise-compra",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-relatorio-analise-de-compra"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "SUB-MENU.RELATORIOS",
+    "FORM.ANALISE-COMPRA"
+   ]
+  },
+  {
+   "formulario": 41000,
+   "modulo": "Compra",
+   "menu": "Compra > Orçamento > Fornecedor",
+   "menuEn": "Shopping > Budget > Supplier",
+   "rota": "/compra/orcamento/fornecedor",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-orcamento-fornecedor"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "SUB-MENU.ORCAMENTO",
+    "FORM.ORCAMENTO-FORNECEDOR"
+   ]
+  },
+  {
+   "formulario": 42000,
+   "modulo": "Compra",
+   "menu": "Compra > Orçamento > Comprador",
+   "menuEn": "Shopping > Budget > Buyer",
+   "rota": "/compra/orcamento/comprador",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-orcamento-comprador"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "SUB-MENU.ORCAMENTO",
+    "FORM.ORCAMENTO-COMPRADOR"
+   ]
+  },
+  {
+   "formulario": 42100,
+   "modulo": "Compra",
+   "menu": "Compra > Orçamento > Compra Mercadológico",
+   "menuEn": "Shopping > Budget > Merchandising Purchase",
+   "rota": "/compra/orcamento/compra-mercadologico",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-orcamento-compra-mercadologico"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "SUB-MENU.ORCAMENTO",
+    "FORM.ORCAMENTO-COMPRA-MERCADOLOGICO"
+   ]
+  },
+  {
+   "formulario": 42200,
+   "modulo": "Compra",
+   "menu": "Compra > Orçamento > Análise de Orçamento de Compra",
+   "menuEn": "Shopping > Budget > Purchase Budget Analysis",
+   "rota": "/compra/orcamento/analise-orcamento-compra",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [
+    "compra-orcamento-analise-de-orcamento-de-compra"
+   ],
+   "chaves": [
+    "MENU.COMPRAS",
+    "SUB-MENU.ORCAMENTO",
+    "FORM.ANALISE-ORCAMENTO-COMPRA"
+   ]
+  },
+  {
+   "formulario": 10003,
+   "modulo": "Operação",
+   "menu": "Operação > Cotação Cliente",
+   "menuEn": "Operation > Customer Quote",
+   "rota": "/venda/cotacao-cliente",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.OPERACAO",
+    "FORM.COTACAO-CLIENTE"
+   ]
+  },
+  {
+   "formulario": 10000,
+   "modulo": "Operação",
+   "menu": "Operação > Controle de Vasilhames",
+   "menuEn": "Operation > Container Control",
+   "rota": "/venda/controle-vasilhame",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.OPERACAO",
+    "FORM.CONTROLE-VASILHAME"
+   ]
+  },
+  {
+   "formulario": 10001,
+   "modulo": "Operação",
+   "menu": "Operação > Devolução e Troca",
+   "menuEn": "Operation > Return and Exchange",
+   "rota": "/venda/troca-devolucao",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.OPERACAO",
+    "FORM.TROCA-DEVOLUCAO"
+   ]
+  },
+  {
+   "formulario": 12000,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Contas a Receber > Conta a Receber",
+   "menuEn": "Financial > Accounts Receivable > Bill to Receive",
+   "rota": "/financeiro/contas-receber/contas-receber",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CONTAS-RECEBER",
+    "FORM.CONTAS-RECEBER"
+   ]
+  },
+  {
+   "formulario": 12013,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Contas a Receber > Análise de Recebimento",
+   "menuEn": "Financial > Accounts Receivable > Receipt Analysis",
+   "rota": "/financeiro/contas-receber/analise-recebimento",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CONTAS-RECEBER",
+    "FORM.ANALISE-RECEBIMENTO"
+   ]
+  },
+  {
+   "formulario": 12010,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Contas a Receber > Verba",
+   "menuEn": "Financial > Accounts Receivable > Budget",
+   "rota": "/financeiro/contas-receber/verba",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CONTAS-RECEBER",
+    "FORM.VERBA"
+   ]
+  },
+  {
+   "formulario": 12015,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Contas a Receber > Emissão de Boleto",
+   "menuEn": "Financial > Accounts Receivable > Slip Issuance",
+   "rota": "/financeiro/contas-receber/emissao-boleto",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CONTAS-RECEBER",
+    "FORM.EMISSAO-BOLETO"
+   ]
+  },
+  {
+   "formulario": 12001,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Contas a Pagar > Conta a Pagar",
+   "menuEn": "Financial > Bills to Pay > Bill to Pay",
+   "rota": "/financeiro/contas-pagar/contas-pagar",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CONTAS-PAGAR",
+    "FORM.CONTAS-PAGAR"
+   ]
+  },
+  {
+   "formulario": 44000,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Contas a Pagar > Agendamento",
+   "menuEn": "Financial > Bills to Pay > Scheduling",
+   "rota": "/financeiro/contas-pagar/agendamento",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CONTAS-PAGAR",
+    "FORM.AGENDAMENTO"
+   ]
+  },
+  {
+   "formulario": 12006,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Contas a Pagar > Análise de Documento",
+   "menuEn": "Financial > Bills to Pay > Document Analysis",
+   "rota": "/financeiro/contas-pagar/analise-documentos",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CONTAS-PAGAR",
+    "FORM.ANALISE-DOCUMENTOS"
+   ]
+  },
+  {
+   "formulario": 12008,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Contas a Pagar > Análise de Fornecedor",
+   "menuEn": "Financial > Bills to Pay > Supplier Analysis",
+   "rota": "/financeiro/contas-pagar/analise-fornecedor",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CONTAS-PAGAR",
+    "FORM.ANALISE-FORNECEDOR"
+   ]
+  },
+  {
+   "formulario": 12011,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Contas a Pagar > DDA",
+   "menuEn": "Financial > Bills to Pay > DDA",
+   "rota": "/financeiro/contas-pagar/dda",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CONTAS-PAGAR",
+    "FORM.DDA"
+   ]
+  },
+  {
+   "formulario": 12007,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Contas a Pagar > Calendário Financeiro",
+   "menuEn": "Financial > Bills to Pay > Financial Calendar",
+   "rota": "/financeiro/contas-pagar/calendario-financeiro",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CONTAS-PAGAR",
+    "FORM.CALENDARIO-FINANCEIRO"
+   ]
+  },
+  {
+   "formulario": 12012,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Contas a Pagar > Doação Entidade",
+   "menuEn": "Financial > Bills to Pay > Entity Donation",
+   "rota": "/financeiro/contas-pagar/doacao-entidade",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CONTAS-PAGAR",
+    "FORM.DOACAO-ENTIDADE"
+   ]
+  },
+  {
+   "formulario": 12016,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Contas a Pagar > Compensação de Cheques",
+   "menuEn": "Financial > Bills to Pay > Check Clearing",
+   "rota": "/financeiro/contas-pagar/compensacao-cheque",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CONTAS-PAGAR",
+    "FORM.COMPENSACAO-CHEQUE"
+   ]
+  },
+  {
+   "formulario": 12009,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Contas a Pagar > Encerramento Mensal",
+   "menuEn": "Financial > Bills to Pay > Monthly Closing",
+   "rota": "/financeiro/contas-pagar/encerramento-mensal",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CONTAS-PAGAR",
+    "FORM.ENCERRAMENTO-MENSAL"
+   ]
+  },
+  {
+   "formulario": 12002,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Baixa de Título",
+   "menuEn": "Financial > Title write-off",
+   "rota": "/financeiro/baixa-titulos",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "FORM.BAIXA-TITULO"
+   ]
+  },
+  {
+   "formulario": 12004,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Baixa de Cartão",
+   "menuEn": "Financial > Card Write-off",
+   "rota": "/financeiro/baixa-cartoes",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "FORM.BAIXA-CARTAO"
+   ]
+  },
+  {
+   "formulario": 30000,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Cheque > Modelo de Cheque",
+   "menuEn": "Financial > Check > Check Model",
+   "rota": "/financeiro/cheque/modelo-cheque",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CHEQUE",
+    "FORM.MODELO-CHEQUE"
+   ]
+  },
+  {
+   "formulario": 30001,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Cheque > Configuração de Cheque",
+   "menuEn": "Financial > Check > Check Configuration",
+   "rota": "/financeiro/cheque/configuracao-cheque",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CHEQUE",
+    "FORM.CONFIGURACAO-CHEQUE"
+   ]
+  },
+  {
+   "formulario": 30002,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Cheque > Custódia de Cheque",
+   "menuEn": "Financial > Check > Check Custody",
+   "rota": "/financeiro/cheque/custodia-de-cheque",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CHEQUE",
+    "FORM.CUSTODIA-DE-CHEQUE"
+   ]
+  },
+  {
+   "formulario": 13000,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Cadastro > Bandeira",
+   "menuEn": "Financial > Registration > Flag",
+   "rota": "/financeiro/cadastro/bandeira",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CADASTROS",
+    "FORM.BANDEIRA"
+   ]
+  },
+  {
+   "formulario": 13001,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Cadastro > Taxa Parcelamento Bandeira",
+   "menuEn": "Financial > Registration > Flag Installment Fee",
+   "rota": "/financeiro/cadastro/taxa-parcelamento-bandeira",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CADASTROS",
+    "FORM.TAXA-PARCELAMENTO-BANDEIRA"
+   ]
+  },
+  {
+   "formulario": 13002,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Cadastro > Vencimento por Bandeira",
+   "menuEn": "Financial > Registration > Flag Expiration",
+   "rota": "/financeiro/cadastro/vencimento-bandeira",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CADASTROS",
+    "FORM.VENCIMENTO-BANDEIRA"
+   ]
+  },
+  {
+   "formulario": 13004,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Cadastro > Negociação Operadora",
+   "menuEn": "Financial > Registration > Operator Trading",
+   "rota": "/financeiro/cadastro/negociacao-operadora",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CADASTROS",
+    "FORM.NEGOCIACAO-OPERADORA"
+   ]
+  },
+  {
+   "formulario": 13005,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Cadastro > Condições de Pagamento",
+   "menuEn": "Financial > Registration > Payment condition",
+   "rota": "/financeiro/cadastro/condicao-pagamento",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CADASTROS",
+    "FORM.CONDICOES-PAGAMENTO"
+   ]
+  },
+  {
+   "formulario": 13006,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Cadastro > Banco e Conta Corrente",
+   "menuEn": "Financial > Registration > Bank and Current Account",
+   "rota": "/financeiro/cadastro/banco-conta-corrente",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CADASTROS",
+    "FORM.BANCO-CONTA-CORRENTE"
+   ]
+  },
+  {
+   "formulario": 13007,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Cadastro > Formas de Pagamento",
+   "menuEn": "Financial > Registration > Payment method",
+   "rota": "/financeiro/cadastro/forma-pagamento",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CADASTROS",
+    "FORM.FORMAS-PAGAMENTO"
+   ]
+  },
+  {
+   "formulario": 13008,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Cadastro > Câmbio",
+   "menuEn": "Financial > Registration > Exchange",
+   "rota": "/financeiro/cadastro/cambio",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CADASTROS",
+    "FORM.CAMBIO"
+   ]
+  },
+  {
+   "formulario": 13010,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Cadastro > Tipo de Despesa Administrativa",
+   "menuEn": "Financial > Registration > Administrative Expense Type",
+   "rota": "/financeiro/cadastro/tipo-despesa-administrativa",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CADASTROS",
+    "FORM.TIPO-DESPESA-ADMINISTRATIVA"
+   ]
+  },
+  {
+   "formulario": 13009,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Cadastro > Evento Financeiro",
+   "menuEn": "Financial > Registration > Financial Event",
+   "rota": "/financeiro/cadastro/evento-financeiro",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CADASTROS",
+    "FORM.EVENTO-FINANCEIRO"
+   ]
+  },
+  {
+   "formulario": 13011,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Cadastro > Tipo de Verba",
+   "menuEn": "Financial > Registration > Budget Type",
+   "rota": "/financeiro/cadastro/tipo-verba",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CADASTROS",
+    "FORM.TIPO-VERBA"
+   ]
+  },
+  {
+   "formulario": 13012,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Cadastro > Tipo de Acordo",
+   "menuEn": "Financial > Registration > Agreement Type",
+   "rota": "/financeiro/cadastro/tipo-acordo",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CADASTROS",
+    "FORM.TIPO-ACORDO"
+   ]
+  },
+  {
+   "formulario": 13014,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Cadastro > Plano de Crédito Cliente",
+   "menuEn": "Financial > Registration > Customer Credit Plan",
+   "rota": "/financeiro/cadastro/plano-credito-cliente",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CADASTROS",
+    "FORM.PLANO-CREDITO-CLIENTE"
+   ]
+  },
+  {
+   "formulario": 12014,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Cadastro > Plano de Contas Gerencial",
+   "menuEn": "Financial > Registration > Management Chart of Accounts",
+   "rota": "/financeiro/cadastro/plano-contas-gerencial",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CADASTROS",
+    "FORM.PLANO-CONTAS-GERENCIAL"
+   ]
+  },
+  {
+   "formulario": 13013,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Cadastro > Contrato",
+   "menuEn": "Financial > Registration > Contract",
+   "rota": "/financeiro/cadastro/contrato",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CADASTROS",
+    "FORM.CONTRATO"
+   ]
+  },
+  {
+   "formulario": 14000,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Tesouraria > Visão de Caixa",
+   "menuEn": "Financial > Treasury > Cashier View",
+   "rota": "/financeiro/tesouraria/visao-caixa",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.TESOURARIA",
+    "FORM.VISAO-CAIXA"
+   ]
+  },
+  {
+   "formulario": 14003,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Tesouraria > Análise de Abastecimento e Retirada",
+   "menuEn": "Financial > Treasury > Supply and Withdrawal Analysis",
+   "rota": "/financeiro/tesouraria/relatorio-abastecimento-retirada",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.TESOURARIA",
+    "FORM.RELATORIO-ABASTECIMENTO-RETIRADA"
+   ]
+  },
+  {
+   "formulario": 14004,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Tesouraria > Análise Recebimento de Caixa",
+   "menuEn": "Financial > Treasury > Cash Receipt Analysis",
+   "rota": "/financeiro/tesouraria/analise-recebimento-caixa",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.TESOURARIA",
+    "FORM.ANALISE-RECEBIMENTO-CAIXA"
+   ]
+  },
+  {
+   "formulario": 15003,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Relatório > Análise Saldo Crédito Rotativo",
+   "menuEn": "Financial > Report > Revolving Credit Balance Analysis",
+   "rota": "/financeiro/relatorio/analise-saldo-credito-rotativo",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.RELATORIOS",
+    "FORM.ANALISE-SALDO-CREDITO-ROTATIVO"
+   ]
+  },
+  {
+   "formulario": 15004,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Relatório > Análise de Saldo de Convênio",
+   "menuEn": "Financial > Report > Covenant Balance Analysis",
+   "rota": "/financeiro/relatorio/analise-saldo-convenio",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.RELATORIOS",
+    "FORM.ANALISE-SALDO-CONVENIO"
+   ]
+  },
+  {
+   "formulario": 15007,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Relatório > Análise de Transação de Convênio",
+   "menuEn": "Financial > Report > Covenant Transaction Analysis",
+   "rota": "/financeiro/relatorio/analise-transacao-convenio",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.RELATORIOS",
+    "FORM.ANALISE-TRANSACAO-CONVENIO"
+   ]
+  },
+  {
+   "formulario": 15005,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Relatório > Análise de Pagamentos",
+   "menuEn": "Financial > Report > Payment Analysis",
+   "rota": "/financeiro/relatorio/analise-pagamentos",
+   "paises": [
+    "BR",
+    "PY"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.RELATORIOS",
+    "FORM.ANALISE-PAGAMENTOS"
+   ]
+  },
+  {
+   "formulario": 15010,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Relatório > Diário Auxiliar",
+   "menuEn": "Financial > Report > Auxiliary Ledger",
+   "rota": "/financeiro/relatorio/diario-auxiliar",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.RELATORIOS",
+    "FORM.DIARIO-AUXILIAR"
+   ]
+  },
+  {
+   "formulario": 15009,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Relatório > Balancete",
+   "menuEn": "Financial > Report > Trial Balance",
+   "rota": "/financeiro/relatorio/balancete",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.RELATORIOS",
+    "FORM.BALANCETE"
+   ]
+  },
+  {
+   "formulario": 15008,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Relatório > Razão Analítico",
+   "menuEn": "Financial > Report > Analytical Ledger",
+   "rota": "/financeiro/relatorio/razao-analitico",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.RELATORIOS",
+    "FORM.RAZAO-ANALITICO"
+   ]
+  },
+  {
+   "formulario": 15011,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Relatório > Fluxo de Caixa",
+   "menuEn": "Financial > Report > Cash Flow",
+   "rota": "/financeiro/relatorio/fluxo-caixa",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.RELATORIOS",
+    "FORM.FLUXO-CAIXA"
+   ]
+  },
+  {
+   "formulario": 15012,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Relatório > Demonstrativo do Plano de Contas Gerencial",
+   "menuEn": "Financial > Report > Managerial Chart of Accounts Statement",
+   "rota": "/financeiro/relatorio/demonstrativo-plano-contas-gerencial",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.RELATORIOS",
+    "FORM.DEMONSTRATIVO-PLANO-CONTAS-GERENCIAL"
+   ]
+  },
+  {
+   "formulario": 16000,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Banco > Extrato Bancário",
+   "menuEn": "Financial > Bank > Bank statement",
+   "rota": "/financeiro/banco/extrato-bancario",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.BANCO",
+    "FORM.EXTRATO-BANCARIO"
+   ]
+  },
+  {
+   "formulario": 16001,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Banco > Lançamentos",
+   "menuEn": "Financial > Bank > Transactions",
+   "rota": "/financeiro/banco/lancamentos",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.BANCO",
+    "FORM.LANCAMENTOS"
+   ]
+  },
+  {
+   "formulario": 16003,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Banco > Análise Bancária",
+   "menuEn": "Financial > Bank > Bank Analysis",
+   "rota": "/financeiro/banco/analise-bancaria",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.BANCO",
+    "FORM.ANALISE-BANCARIA"
+   ]
+  },
+  {
+   "formulario": 16002,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Banco > Conciliação Bancária",
+   "menuEn": "Financial > Bank > Bank Reconciliation",
+   "rota": "/financeiro/banco/conciliacao-bancaria",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.BANCO",
+    "FORM.CONCILIACAO-BANCARIA"
+   ]
+  },
+  {
+   "formulario": 25000,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Convênio > Benefício Convênio Bônus",
+   "menuEn": "Financial > Agreement > Bonus Agreement Benefit",
+   "rota": "/financeiro/convenio/beneficio-convenio-bonus",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.CONVENIO",
+    "FORM.BENEFICIO-CONVENIO-BONUS"
+   ]
+  },
+  {
+   "formulario": 39001,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Exportação Bancária > Pagamentos",
+   "menuEn": "Financial > Bank Export > Payments",
+   "rota": "/financeiro/exportacao-bancaria/pagamentos",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.EXPORTACAO-BANCARIA",
+    "FORM.PAGAMENTOS"
+   ]
+  },
+  {
+   "formulario": 39002,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Exportação Bancária > Recebimentos",
+   "menuEn": "Financial > Bank Export > Receipts",
+   "rota": "/financeiro/exportacao-bancaria/recebimentos",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.EXPORTACAO-BANCARIA",
+    "FORM.RECEBIMENTOS-EXPORTACAO"
+   ]
+  },
+  {
+   "formulario": 14001,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > TEF > Transação TEF",
+   "menuEn": "Financial > TEF > TEF Transaction",
+   "rota": "/financeiro/tef/transacao-tef",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.TEF",
+    "FORM.TRANSACAO-TEF"
+   ]
+  },
+  {
+   "formulario": 51001,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Importação Bancária > Recebimentos",
+   "menuEn": "Financial > Bank Import > Receipts",
+   "rota": "/financeiro/importacao-bancaria/recebimentos",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.IMPORTACAO-BANCARIA",
+    "FORM.RECEBIMENTOS"
+   ]
+  },
+  {
+   "formulario": 51002,
+   "modulo": "Financeiro",
+   "menu": "Financeiro > Importação Bancária > Pagamentos",
+   "menuEn": "Financial > Bank Import > Payments",
+   "rota": "/financeiro/importacao-bancaria/pagamentos",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FINANCEIRO",
+    "SUB-MENU.IMPORTACAO-BANCARIA",
+    "FORM.PAGAMENTOS-IMPORTACAO"
+   ]
+  },
+  {
+   "formulario": 17000,
+   "modulo": "PDV",
+   "menu": "PDV > Cadastro > PDV",
+   "menuEn": "PDV > Registration > PDV",
+   "rota": "/pdv/cadastro/ponto-de-venda",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.PDV",
+    "SUB-MENU.CADASTROS",
+    "FORM.PDV"
+   ]
+  },
+  {
+   "formulario": 17001,
+   "modulo": "PDV",
+   "menu": "PDV > Cadastro > Teclado",
+   "menuEn": "PDV > Registration > Keyboard",
+   "rota": "/pdv/cadastro/teclado",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.PDV",
+    "SUB-MENU.CADASTROS",
+    "FORM.TECLADO"
+   ]
+  },
+  {
+   "formulario": 17002,
+   "modulo": "PDV",
+   "menu": "PDV > Cadastro > Operador",
+   "menuEn": "PDV > Registration > Operator",
+   "rota": "/pdv/cadastro/operador",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.PDV",
+    "SUB-MENU.CADASTROS",
+    "FORM.OPERADOR"
+   ]
+  },
+  {
+   "formulario": 17003,
+   "modulo": "PDV",
+   "menu": "PDV > Cadastro > Grupo Operador",
+   "menuEn": "PDV > Registration > Operator Group",
+   "rota": "/pdv/cadastro/grupo-operador",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.PDV",
+    "SUB-MENU.CADASTROS",
+    "FORM.GRUPO-OPERADOR"
+   ]
+  },
+  {
+   "formulario": 17004,
+   "modulo": "PDV",
+   "menu": "PDV > Cadastro > Motivo",
+   "menuEn": "PDV > Registration > Reason",
+   "rota": "/pdv/cadastro/motivo",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.PDV",
+    "SUB-MENU.CADASTROS",
+    "FORM.MOTIVO-PDV"
+   ]
+  },
+  {
+   "formulario": 17005,
+   "modulo": "PDV",
+   "menu": "PDV > Cadastro > Promoção",
+   "menuEn": "PDV > Registration > Promotion",
+   "rota": "/pdv/cadastro/promocao",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.PDV",
+    "SUB-MENU.CADASTROS",
+    "FORM.PROMOCAO"
+   ]
+  },
+  {
+   "formulario": 17006,
+   "modulo": "PDV",
+   "menu": "PDV > Cadastro > Listagem Produto",
+   "menuEn": "PDV > Registration > Product Listing",
+   "rota": "/pdv/cadastro/listagem-produto-pdv",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.PDV",
+    "SUB-MENU.CADASTROS",
+    "FORM.LISTAGEM-PRODUTO-PDV"
+   ]
+  },
+  {
+   "formulario": 17900,
+   "modulo": "PDV",
+   "menu": "PDV > Relatório > Log Função",
+   "menuEn": "PDV > Report > Log Function",
+   "rota": "/pdv/relatorio/log-funcao",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.PDV",
+    "SUB-MENU.RELATORIOS",
+    "FORM.LOG-FUNCAO"
+   ]
+  },
+  {
+   "formulario": 17901,
+   "modulo": "PDV",
+   "menu": "PDV > Integração > Monitor Scanntech",
+   "menuEn": "PDV > Integration > Scanntech Monitor",
+   "rota": "/pdv/integracao/scanntech",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.PDV",
+    "SUB-MENU.INTEGRACAO",
+    "FORM.SCANNTECH"
+   ]
+  },
+  {
+   "formulario": 18000,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Cadastro > NCM",
+   "menuEn": "Taxes > Registration > NCM",
+   "rota": "/fiscal/cadastro/ncm",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.CADASTROS",
+    "FORM.NCM"
+   ]
+  },
+  {
+   "formulario": 18001,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Cadastro > CEST",
+   "menuEn": "Taxes > Registration > CEST",
+   "rota": "/fiscal/cadastro/cest",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.CADASTROS",
+    "FORM.CEST"
+   ]
+  },
+  {
+   "formulario": 18003,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Cadastro > PIS/COFINS",
+   "menuEn": "Taxes > Registration > PIS/COFINS",
+   "rota": "/fiscal/cadastro/pis-cofins",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.CADASTROS",
+    "FORM.PIS-COFINS"
+   ]
+  },
+  {
+   "formulario": 18004,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Cadastro > Fundamentação Legal",
+   "menuEn": "Taxes > Registration > Legal Reasoning",
+   "rota": "/fiscal/cadastro/fundamentacao-legal",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.CADASTROS",
+    "FORM.FUNDAMENTACAO-LEGAL"
+   ]
+  },
+  {
+   "formulario": 18005,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Cadastro > Natureza Receita",
+   "menuEn": "Taxes > Registration > Nature Revenue",
+   "rota": "/fiscal/cadastro/natureza-receita",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.CADASTROS",
+    "FORM.NATUREZA-RECEITA"
+   ]
+  },
+  {
+   "formulario": 18006,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Cadastro > Regra Fiscal",
+   "menuEn": "Taxes > Registration > Tax Rule",
+   "rota": "/fiscal/cadastro/regra-fiscal",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.CADASTROS",
+    "FORM.REGRA-FISCAL"
+   ]
+  },
+  {
+   "formulario": 18008,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Cadastro > Código de Ajuste Tabela 5.3",
+   "menuEn": "Taxes > Registration > Adjustment Code Table 5.3",
+   "rota": "/fiscal/cadastro/codigo-ajuste-tabela-5_3",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.CADASTROS",
+    "FORM.CODIGO-AJUSTE-TABELA-5_3"
+   ]
+  },
+  {
+   "formulario": 18009,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Cadastro > Código de Ajuste Tabela 5.1.1",
+   "menuEn": "Taxes > Registration > Adjustment Code Table 5.1.1",
+   "rota": "/fiscal/cadastro/codigo-ajuste-tabela-5_1_1",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.CADASTROS",
+    "FORM.CODIGO-AJUSTE-TABELA-5_1_1"
+   ]
+  },
+  {
+   "formulario": 18010,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Cadastro > Código de Benefício",
+   "menuEn": "Taxes > Registration > Benefit Code",
+   "rota": "/fiscal/cadastro/codigo-beneficio",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.CADASTROS",
+    "FORM.CODIGO-BENEFICIO"
+   ]
+  },
+  {
+   "formulario": 18011,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Cadastro > Código ANP",
+   "menuEn": "Taxes > Registration > ANP Code",
+   "rota": "/fiscal/cadastro/codigo-anp",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.CADASTROS",
+    "FORM.CODIGO-ANP"
+   ]
+  },
+  {
+   "formulario": 18007,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Cadastro > Observação Fiscal",
+   "menuEn": "Taxes > Registration > Observation Tax",
+   "rota": "/fiscal/cadastro/observacao-fiscal",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.CADASTROS",
+    "FORM.OBSERVACAO-FISCAL"
+   ]
+  },
+  {
+   "formulario": 23000,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Nota Fiscal > Emissão de Nota Fiscal",
+   "menuEn": "Taxes > Invoice > Sales Invoice",
+   "rota": "/fiscal/nota/emissao",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.NOTA-FISCAL",
+    "FORM.EMISSAO-NOTA-FISCAL"
+   ]
+  },
+  {
+   "formulario": 23001,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Nota Fiscal > Recebimento de Nota Fiscal",
+   "menuEn": "Taxes > Invoice > Purchase Invoice",
+   "rota": "/fiscal/nota/recebimento",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.NOTA-FISCAL",
+    "FORM.RECEBIMENTO-NOTA-FISCAL"
+   ]
+  },
+  {
+   "formulario": 23002,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Nota Fiscal > Repositório NFC-e",
+   "menuEn": "Taxes > Invoice > NFC-e Repository",
+   "rota": "/fiscal/nota/repositorio-nfce",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.NOTA-FISCAL",
+    "FORM.REPOSITORIO-NFCE"
+   ]
+  },
+  {
+   "formulario": 24000,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > SPED > EFD ICMS/IPI",
+   "menuEn": "Taxes > SPED > EFD ICMS/IPI.",
+   "rota": "/fiscal/sped/efd-icms-ipi",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.SPED",
+    "FORM.EFD-ICMS-IPI"
+   ]
+  },
+  {
+   "formulario": 24001,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > SPED > EFD Contribuições",
+   "menuEn": "Taxes > SPED > EFD Contributions",
+   "rota": "/fiscal/sped/efd-contribuicoes",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.SPED",
+    "FORM.EFD-CONTRIBUICOES"
+   ]
+  },
+  {
+   "formulario": 26000,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Apuração > Baixa e Consumo",
+   "menuEn": "Taxes > Determination > Write-off and Consumption",
+   "rota": "/fiscal/apuracao/baixa-consumo",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.APURACAO",
+    "FORM.APURACAO-BAIXA-CONSUMO"
+   ]
+  },
+  {
+   "formulario": 26001,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Apuração > ICMS",
+   "menuEn": "Taxes > Determination > ICMS",
+   "rota": "/fiscal/apuracao/icms",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.APURACAO",
+    "FORM.APURACAO-ICMS"
+   ]
+  },
+  {
+   "formulario": 26002,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Apuração > PIS/COFINS",
+   "menuEn": "Taxes > Determination > PIS/COFINS",
+   "rota": "/fiscal/apuracao/pis-cofins",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.APURACAO",
+    "FORM.APURACAO-PIS-COFINS"
+   ]
+  },
+  {
+   "formulario": 26007,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Apuração > FCP",
+   "menuEn": "Taxes > Determination > FCP",
+   "rota": "/fiscal/apuracao/fcp",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.APURACAO",
+    "FORM.APURACAO-FCP"
+   ]
+  },
+  {
+   "formulario": 26003,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Apuração > Inventário",
+   "menuEn": "Taxes > Determination > Inventory",
+   "rota": "/fiscal/apuracao/inventario",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.APURACAO",
+    "FORM.INVENTARIO"
+   ]
+  },
+  {
+   "formulario": 26004,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Apuração > Ajuste de ICMS",
+   "menuEn": "Taxes > Determination > ICMS adjustment",
+   "rota": "/fiscal/apuracao/ajuste-icms",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.APURACAO",
+    "FORM.AJUSTE-ICMS"
+   ]
+  },
+  {
+   "formulario": 26005,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Apuração > Crédito Outorgado",
+   "menuEn": "Taxes > Determination > Granted Credit",
+   "rota": "/fiscal/apuracao/credito-outorgado",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.APURACAO",
+    "FORM.CREDITO-OUTORGADO"
+   ]
+  },
+  {
+   "formulario": 26006,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Apuração > Decreto 46.303/2018 PE - Cosméticos e Perfumaria",
+   "menuEn": "Taxes > Determination > Decree 46,303/2018 PE - Cosmetics and Perfumery",
+   "rota": "/fiscal/apuracao/decreto-46303-pe",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.APURACAO",
+    "FORM.DECRETO-46303-PE"
+   ]
+  },
+  {
+   "formulario": 29001,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Relatório > Entrada Produto",
+   "menuEn": "Taxes > Report > Product Entry",
+   "rota": "/fiscal/relatorio/entrada-produto",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.RELATORIOS",
+    "FORM.ENTRADA-PRODUTO"
+   ]
+  },
+  {
+   "formulario": 29003,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Relatório > Divergência Pedido de Compra",
+   "menuEn": "Taxes > Report > Purchase Order Divergence",
+   "rota": "/fiscal/relatorio/divergencia-pedido-compra",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.RELATORIOS",
+    "FORM.DIVERGENCIA-PEDIDO-COMPRA"
+   ]
+  },
+  {
+   "formulario": 29002,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Relatório > Análise Bonificação",
+   "menuEn": "Taxes > Report > Bonus Analysis",
+   "rota": "/fiscal/relatorio/analise-bonificacao",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.RELATORIOS",
+    "FORM.ANALISE-BONIFICACAO"
+   ]
+  },
+  {
+   "formulario": 45000,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Reforma Tributaria > IBS",
+   "menuEn": "Taxes > Tax Reform > IBS",
+   "rota": "/fiscal/reforma-tributaria/ibs",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.REFORMA-TRIBUTARIA",
+    "FORM.IBS"
+   ]
+  },
+  {
+   "formulario": 45001,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Reforma Tributaria > CBS",
+   "menuEn": "Taxes > Tax Reform > CBS",
+   "rota": "/fiscal/reforma-tributaria/cbs",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.REFORMA-TRIBUTARIA",
+    "FORM.CBS"
+   ]
+  },
+  {
+   "formulario": 45002,
+   "modulo": "Fiscal",
+   "menu": "Fiscal > Reforma Tributaria > Classificação Tributária",
+   "menuEn": "Taxes > Tax Reform > Tax Classification",
+   "rota": "/fiscal/reforma-tributaria/classificacao-tributaria",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.FISCAL",
+    "SUB-MENU.REFORMA-TRIBUTARIA",
+    "FORM.CLASSIFICACAO-TRIBUTARIA"
+   ]
+  },
+  {
+   "formulario": 36000,
+   "modulo": "Integração",
+   "menu": "Integração > MasterFisco",
+   "menuEn": "Integration > MasterFisco",
+   "rota": "/integracao/master-fisco",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.INTEGRACAO",
+    "FORM.MASTER-FISCO"
+   ]
+  },
+  {
+   "formulario": 19000,
+   "modulo": "Configuração",
+   "menu": "Configuração > Gerenciamento de Empresa > Rede",
+   "menuEn": "Setting > Company Management > Network",
+   "rota": "/configuracoes/gerenciamento-empresa/rede",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONFIGURACOES",
+    "SUB-MENU.GERENCIAMENTO-EMPRESA",
+    "FORM.REDE"
+   ]
+  },
+  {
+   "formulario": 19001,
+   "modulo": "Configuração",
+   "menu": "Configuração > Gerenciamento de Empresa > Empresa",
+   "menuEn": "Setting > Company Management > Company",
+   "rota": "/configuracoes/gerenciamento-empresa/empresa",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONFIGURACOES",
+    "SUB-MENU.GERENCIAMENTO-EMPRESA",
+    "FORM.EMPRESA"
+   ]
+  },
+  {
+   "formulario": 19002,
+   "modulo": "Configuração",
+   "menu": "Configuração > Gerenciamento de Empresa > Loja",
+   "menuEn": "Setting > Company Management > Store",
+   "rota": "/configuracoes/gerenciamento-empresa/loja",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONFIGURACOES",
+    "SUB-MENU.GERENCIAMENTO-EMPRESA",
+    "FORM.LOJA"
+   ]
+  },
+  {
+   "formulario": 19003,
+   "modulo": "Configuração",
+   "menu": "Configuração > Gerenciamento de Empresa > Integrações Externas",
+   "menuEn": "Setting > Company Management > External Integrations",
+   "rota": "/configuracoes/gerenciamento-empresa/integracao",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONFIGURACOES",
+    "SUB-MENU.GERENCIAMENTO-EMPRESA",
+    "FORM.INTEGRACAO-EXTERNA"
+   ]
+  },
+  {
+   "formulario": 20000,
+   "modulo": "Configuração",
+   "menu": "Configuração > Gerenciamento de Usuário > Usuario",
+   "menuEn": "Setting > User Management > User",
+   "rota": "/configuracoes/usuario-permissao/usuario",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONFIGURACOES",
+    "SUB-MENU.GERENCIAMENTO-USUARIO",
+    "FORM.USUARIO"
+   ]
+  },
+  {
+   "formulario": 20001,
+   "modulo": "Configuração",
+   "menu": "Configuração > Gerenciamento de Usuário > Setor",
+   "menuEn": "Setting > User Management > Sector",
+   "rota": "/configuracoes/usuario-permissao/setor",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONFIGURACOES",
+    "SUB-MENU.GERENCIAMENTO-USUARIO",
+    "FORM.SETOR"
+   ]
+  },
+  {
+   "formulario": 20003,
+   "modulo": "Configuração",
+   "menu": "Configuração > Gerenciamento de Usuário > Cargo",
+   "menuEn": "Setting > User Management > Position",
+   "rota": "/configuracoes/usuario-permissao/cargo",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONFIGURACOES",
+    "SUB-MENU.GERENCIAMENTO-USUARIO",
+    "FORM.CARGO"
+   ]
+  },
+  {
+   "formulario": 20002,
+   "modulo": "Configuração",
+   "menu": "Configuração > Gerenciamento de Usuário > Grupo de Permissão",
+   "menuEn": "Setting > User Management > Permission Group",
+   "rota": "/configuracoes/usuario-permissao/grupo",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONFIGURACOES",
+    "SUB-MENU.GERENCIAMENTO-USUARIO",
+    "FORM.GRUPO-PERMISSAO"
+   ]
+  },
+  {
+   "formulario": 21000,
+   "modulo": "Configuração",
+   "menu": "Configuração > Dado e Privacidade > Termo de Consentimento LGPD",
+   "menuEn": "Setting > Data and Privacy > Consent Term LGPD",
+   "rota": "/configuracoes/dado-privacidade/termo-consentimento",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONFIGURACOES",
+    "SUB-MENU.DADOS-PRIVACIDADE",
+    "FORM.TERMO-CONSENTIMENTO-LGPD"
+   ]
+  },
+  {
+   "formulario": 22000,
+   "modulo": "Configuração",
+   "menu": "Configuração > Parametrização",
+   "menuEn": "Setting > Parameterization",
+   "rota": "/configuracoes/parametrizacao",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONFIGURACOES",
+    "FORM.PARAMETRIZACAO"
+   ]
+  },
+  {
+   "formulario": 27000,
+   "modulo": "Configuração",
+   "menu": "Configuração > Monitor de Filas",
+   "menuEn": "Setting > Queue Monitor",
+   "rota": "/configuracoes/monitor-filas",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONFIGURACOES",
+    "FORM.MONITOR-FILAS"
+   ]
+  },
+  {
+   "formulario": 27001,
+   "modulo": "Configuração",
+   "menu": "Configuração > Venda Relatório",
+   "menuEn": "Setting > Sale Report",
+   "rota": "/configuracoes/venda-relatorio",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONFIGURACOES",
+    "FORM.VENDA-RELATORIO"
+   ]
+  },
+  {
+   "formulario": 27002,
+   "modulo": "Configuração",
+   "menu": "Configuração > Arquivo de venda",
+   "menuEn": "Setting > Sales file",
+   "rota": "/configuracoes/arquivo-venda",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONFIGURACOES",
+    "FORM.ARQUIVO-VENDA"
+   ]
+  },
+  {
+   "formulario": 35000,
+   "modulo": "Configuração",
+   "menu": "Configuração > Migração de Dados",
+   "menuEn": "Setting > Data Migration",
+   "rota": "/configuracoes/migracao",
+   "paises": [
+    "BR",
+    "PY"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONFIGURACOES",
+    "FORM.MIGRACAO"
+   ]
+  },
+  {
+   "formulario": 49000,
+   "modulo": "Configuração",
+   "menu": "Configuração > Gestão de Workflow",
+   "menuEn": "Setting > Workflow Management",
+   "rota": "/configuracoes/workflow",
+   "paises": [
+    "BR"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONFIGURACOES",
+    "FORM.WORKFLOW"
+   ]
+  },
+  {
+   "formulario": 28000,
+   "modulo": "Tributos",
+   "menu": "Tributos > Cadastro > Timbrado",
+   "menuEn": "Taxes > Registration > Stamped",
+   "rota": "/tributos/cadastro/timbrado",
+   "paises": [
+    "PY"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.TRIBUTOS-PY",
+    "SUB-MENU.CADASTROS",
+    "FORM.TIMBRADO"
+   ]
+  },
+  {
+   "formulario": 28001,
+   "modulo": "Tributos",
+   "menu": "Tributos > Cadastro > Regras Tributarias",
+   "menuEn": "Taxes > Registration > Taxes Rules",
+   "rota": "/tributos/cadastro/regra-tributaria",
+   "paises": [
+    "PY"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.TRIBUTOS-PY",
+    "SUB-MENU.CADASTROS",
+    "FORM.REGRA-TRIBUTARIA"
+   ]
+  },
+  {
+   "formulario": 23001,
+   "modulo": "Tributos",
+   "menu": "Tributos > Nota Fiscal > Recebimento de Nota Fiscal",
+   "menuEn": "Taxes > Invoice > Purchase Invoice",
+   "rota": "/tributos/nota/recebimento",
+   "paises": [
+    "PY"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.TRIBUTOS-PY",
+    "SUB-MENU.NOTA-FISCAL",
+    "FORM.RECEBIMENTO-NOTA-FISCAL"
+   ]
+  },
+  {
+   "formulario": 23000,
+   "modulo": "Tributos",
+   "menu": "Tributos > Nota Fiscal > Emissão de Nota Fiscal",
+   "menuEn": "Taxes > Invoice > Sales Invoice",
+   "rota": "/tributos/nota/emissao",
+   "paises": [
+    "PY"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.TRIBUTOS-PY",
+    "SUB-MENU.NOTA-FISCAL",
+    "FORM.EMISSAO-NOTA-FISCAL"
+   ]
+  },
+  {
+   "formulario": 23003,
+   "modulo": "Tributos",
+   "menu": "Tributos > Nota Fiscal > Repositório Fatura Eletrônica PDV",
+   "menuEn": "Taxes > Invoice > Electronic Invoice Repository POS",
+   "rota": "/tributos/nota/repositorio-fatura-eletronica",
+   "paises": [
+    "PY"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.TRIBUTOS-PY",
+    "SUB-MENU.NOTA-FISCAL",
+    "FORM.REPOSITORIO-FATURA-ELETRONICA-PY"
+   ]
+  },
+  {
+   "formulario": 31000,
+   "modulo": "Tributos",
+   "menu": "Tributos > Relatório > Comprovante de Vendas (SET)",
+   "menuEn": "Taxes > Report > Sales Receipt (SET)",
+   "rota": "/tributos/relatorio/comprovante-vendas",
+   "paises": [
+    "PY"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.TRIBUTOS-PY",
+    "SUB-MENU.RELATORIOS",
+    "FORM.COMPROVANTE-VENDAS"
+   ]
+  },
+  {
+   "formulario": 31002,
+   "modulo": "Tributos",
+   "menu": "Tributos > Relatório > Comprovante de Compras",
+   "menuEn": "Taxes > Report > Purchase Receipt",
+   "rota": "/tributos/relatorio/comprovante-compras",
+   "paises": [
+    "PY"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.TRIBUTOS-PY",
+    "SUB-MENU.RELATORIOS",
+    "FORM.COMPROVANTE-COMPRAS"
+   ]
+  },
+  {
+   "formulario": 32000,
+   "modulo": "Tributos",
+   "menu": "Tributos > Ticket",
+   "menuEn": "Taxes > Ticket",
+   "rota": "/tributos/ticket",
+   "paises": [
+    "PY"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.TRIBUTOS-PY",
+    "FORM.TICKET"
+   ]
+  },
+  {
+   "formulario": 34000,
+   "modulo": "Tributos",
+   "menu": "Tributos > Cadastro > Imposto",
+   "menuEn": "Taxes > Registration > Taxes",
+   "rota": "/tributo-global/cadastro/imposto",
+   "paises": [
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.TRIBUTO-GLOBAL",
+    "SUB-MENU.CADASTROS",
+    "FORM.IMPOSTO"
+   ]
+  },
+  {
+   "formulario": 34001,
+   "modulo": "Tributos",
+   "menu": "Tributos > Cadastro > Regras Tributarias",
+   "menuEn": "Taxes > Registration > Taxes Rules",
+   "rota": "/tributo-global/cadastro/regra-tributaria",
+   "paises": [
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.TRIBUTO-GLOBAL",
+    "SUB-MENU.CADASTROS",
+    "FORM.REGRA-TRIBUTARIA"
+   ]
+  },
+  {
+   "formulario": 23001,
+   "modulo": "Tributos",
+   "menu": "Tributos > Nota Fiscal > Recebimento de Nota Fiscal",
+   "menuEn": "Taxes > Invoice > Purchase Invoice",
+   "rota": "/tributo-global/nota/recebimento",
+   "paises": [
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.TRIBUTO-GLOBAL",
+    "SUB-MENU.NOTA-FISCAL",
+    "FORM.RECEBIMENTO-NOTA-FISCAL"
+   ]
+  },
+  {
+   "formulario": 23000,
+   "modulo": "Tributos",
+   "menu": "Tributos > Nota Fiscal > Emissão de Nota Fiscal",
+   "menuEn": "Taxes > Invoice > Sales Invoice",
+   "rota": "/tributo-global/nota/emissao",
+   "paises": [
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.TRIBUTO-GLOBAL",
+    "SUB-MENU.NOTA-FISCAL",
+    "FORM.EMISSAO-NOTA-FISCAL"
+   ]
+  },
+  {
+   "formulario": 38000,
+   "modulo": "Tributos",
+   "menu": "Tributos > Relatório > Cálculo de impostos",
+   "menuEn": "Taxes > Report > Tax Calculation",
+   "rota": "/tributo-global/relatorio/apuracao-vendas",
+   "paises": [
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.TRIBUTO-GLOBAL",
+    "SUB-MENU.RELATORIOS",
+    "FORM.APURACAO-VENDAS"
+   ]
+  },
+  {
+   "formulario": 38001,
+   "modulo": "Tributos",
+   "menu": "Tributos > Relatório > Resumo de impostos",
+   "menuEn": "Taxes > Report > Tax Summary",
+   "rota": "/tributo-global/relatorio/apuracao-resumo",
+   "paises": [
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.TRIBUTO-GLOBAL",
+    "SUB-MENU.RELATORIOS",
+    "FORM.APURACAO-RESUMO"
+   ]
+  },
+  {
+   "formulario": 43002,
+   "modulo": "CRM",
+   "menu": "CRM > Clientes > Análise de Clientes",
+   "menuEn": "CRM > Customers > Customer Analysis",
+   "rota": "/crm/clientes/analise-clientes",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CRM",
+    "SUB-MENU.CLIENTES",
+    "FORM.ANALISE-CLIENTES"
+   ]
+  },
+  {
+   "formulario": 43010,
+   "modulo": "CRM",
+   "menu": "CRM > Clientes > Análise de Compras",
+   "menuEn": "CRM > Customers > Purchase Analysis",
+   "rota": "/crm/clientes/analise-compras",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CRM",
+    "SUB-MENU.CLIENTES",
+    "FORM.ANALISE-COMPRAS"
+   ]
+  },
+  {
+   "formulario": 43003,
+   "modulo": "CRM",
+   "menu": "CRM > Pesquisa",
+   "menuEn": "CRM > Survey",
+   "rota": "/crm/pesquisa",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CRM",
+    "FORM.PESQUISA"
+   ]
+  },
+  {
+   "formulario": 43005,
+   "modulo": "CRM",
+   "menu": "CRM > Clube > Clube de Vantagens",
+   "menuEn": "CRM > Club > Loyalty Program",
+   "rota": "/crm/clube/clube-de-vantagens",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CRM",
+    "SUB-MENU.CLUBE",
+    "FORM.CLUBE-DE-VANTAGENS"
+   ]
+  },
+  {
+   "formulario": 43007,
+   "modulo": "CRM",
+   "menu": "CRM > Connect > Folheto de Ofertas",
+   "menuEn": "CRM > Connect > Promotional Flyer",
+   "rota": "/crm/connect/folheto-de-ofertas",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CRM",
+    "SUB-MENU.CONNECT",
+    "FORM.FOLHETO-DE-OFERTAS"
+   ]
+  },
+  {
+   "formulario": 43008,
+   "modulo": "CRM",
+   "menu": "CRM > Connect > Voucher",
+   "menuEn": "CRM > Connect > Voucher",
+   "rota": "/crm/connect/voucher",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CRM",
+    "SUB-MENU.CONNECT",
+    "FORM.VOUCHER"
+   ]
+  },
+  {
+   "formulario": 43009,
+   "modulo": "CRM",
+   "menu": "CRM > Connect > Lembrete",
+   "menuEn": "CRM > Connect > Reminder",
+   "rota": "/crm/connect/connect-lembrete",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CRM",
+    "SUB-MENU.CONNECT",
+    "FORM.CONNECT-LEMBRETE"
+   ]
+  },
+  {
+   "formulario": 43011,
+   "modulo": "CRM",
+   "menu": "CRM > Campanhas > Mala Direta",
+   "menuEn": "CRM > Campaigns > Direct Mail",
+   "rota": "/crm/campanhas/mala-direta",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CRM",
+    "SUB-MENU.CAMPANHAS",
+    "FORM.MALA-DIRETA"
+   ]
+  },
+  {
+   "formulario": 46001,
+   "modulo": "Contabilidade",
+   "menu": "Contabilidade > Plano de Contas",
+   "menuEn": "Accounting > Account Plan",
+   "rota": "/contabil/plano-conta",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONTABIL",
+    "FORM.PLANO-CONTA"
+   ]
+  },
+  {
+   "formulario": 46002,
+   "modulo": "Contabilidade",
+   "menu": "Contabilidade > Localização",
+   "menuEn": "Accounting > Location",
+   "rota": "/contabil/localizacao",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONTABIL",
+    "FORM.LOCALIZACAO"
+   ]
+  },
+  {
+   "formulario": 46005,
+   "modulo": "Contabilidade",
+   "menu": "Contabilidade > Centro de Custo",
+   "menuEn": "Accounting > Cost Center",
+   "rota": "/contabil/centro-custo",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONTABIL",
+    "FORM.CENTRO-CUSTO"
+   ]
+  },
+  {
+   "formulario": 46003,
+   "modulo": "Contabilidade",
+   "menu": "Contabilidade > Grupo Ativo",
+   "menuEn": "Accounting > Asset Group",
+   "rota": "/contabil/grupo-ativo",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONTABIL",
+    "FORM.GRUPO-ATIVO"
+   ]
+  },
+  {
+   "formulario": 46004,
+   "modulo": "Contabilidade",
+   "menu": "Contabilidade > Tipo Ativo",
+   "menuEn": "Accounting > Asset Type",
+   "rota": "/contabil/tipo-ativo",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONTABIL",
+    "FORM.TIPO-ATIVO"
+   ]
+  },
+  {
+   "formulario": 46000,
+   "modulo": "Contabilidade",
+   "menu": "Contabilidade > Histórico Padrão",
+   "menuEn": "Accounting > Standard History",
+   "rota": "/contabil/historico-padrao",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONTABIL",
+    "FORM.HISTORICO-PADRAO"
+   ]
+  },
+  {
+   "formulario": 46008,
+   "modulo": "Contabilidade",
+   "menu": "Contabilidade > Tipo de Centro de Custo",
+   "menuEn": "Accounting > Cost Center Type",
+   "rota": "/contabil/tipo-centro-custo",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONTABIL",
+    "FORM.TIPO-CENTRO-CUSTO"
+   ]
+  },
+  {
+   "formulario": 46006,
+   "modulo": "Contabilidade",
+   "menu": "Contabilidade > Grupo Econômico",
+   "menuEn": "Accounting > Economic Group",
+   "rota": "/contabil/grupo-economico",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONTABIL",
+    "FORM.GRUPO-ECONOMICO"
+   ]
+  },
+  {
+   "formulario": 46007,
+   "modulo": "Contabilidade",
+   "menu": "Contabilidade > Bem do Ativo Imobilizado",
+   "menuEn": "Accounting > Fixed Asset",
+   "rota": "/contabil/bem-ativo-imobilizado",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONTABIL",
+    "FORM.BEM-ATIVO-IMOBILIZADO"
+   ]
+  },
+  {
+   "formulario": 46013,
+   "modulo": "Contabilidade",
+   "menu": "Contabilidade > Fato Contábil",
+   "menuEn": "Accounting > Accounting Fact",
+   "rota": "/contabil/fato-contabil",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONTABIL",
+    "FORM.FATO-CONTABIL"
+   ]
+  },
+  {
+   "formulario": 46010,
+   "modulo": "Contabilidade",
+   "menu": "Contabilidade > Conta de Identificação",
+   "menuEn": "Accounting > Identification Account",
+   "rota": "/contabil/conta-identificacao",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONTABIL",
+    "FORM.CONTA-IDENTIFICACAO"
+   ]
+  },
+  {
+   "formulario": 46009,
+   "modulo": "Contabilidade",
+   "menu": "Contabilidade > Baixa de Bem do Ativo Imobilizado",
+   "menuEn": "Accounting > Fixed Asset Disposal",
+   "rota": "/contabil/baixa-bem-ativo-imobilizado",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONTABIL",
+    "FORM.BAIXA-BEM-ATIVO-IMOBILIZADO"
+   ]
+  },
+  {
+   "formulario": 46011,
+   "modulo": "Contabilidade",
+   "menu": "Contabilidade > Transferência de Bem do Ativo Imobilizado",
+   "menuEn": "Accounting > Fixed Asset Transfer",
+   "rota": "/contabil/transferencia-bem-ativo-imobilizado",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONTABIL",
+    "FORM.TRANSFERENCIA-BEM-ATIVO-IMOBILIZADO"
+   ]
+  },
+  {
+   "formulario": 46012,
+   "modulo": "Contabilidade",
+   "menu": "Contabilidade > Lançamento Contábil",
+   "menuEn": "Accounting > Accounting Entry",
+   "rota": "/contabil/lancamento-contabil",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONTABIL",
+    "FORM.LANCAMENTO-CONTABIL"
+   ]
+  },
+  {
+   "formulario": 46014,
+   "modulo": "Contabilidade",
+   "menu": "Contabilidade > Relatório > Livro Razão Contábil",
+   "menuEn": "Accounting > Report > General Ledger",
+   "rota": "/contabil/relatorio/livro-razao-contabil",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONTABIL",
+    "SUB-MENU.RELATORIOS",
+    "FORM.LIVRO-RAZAO-CONTABIL"
+   ]
+  },
+  {
+   "formulario": 46019,
+   "modulo": "Contabilidade",
+   "menu": "Contabilidade > Relatório > Balancete Contábil",
+   "menuEn": "Accounting > Report > Trial Balance",
+   "rota": "/contabil/relatorio/balancete-contabil",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONTABIL",
+    "SUB-MENU.RELATORIOS",
+    "FORM.BALANCETE-CONTABIL"
+   ]
+  },
+  {
+   "formulario": 46016,
+   "modulo": "Contabilidade",
+   "menu": "Contabilidade > Relatório > Demonstração do Resultado do Exercício - DRE",
+   "menuEn": "Accounting > Report > Income Statement - DRE",
+   "rota": "/contabil/relatorio/dre",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONTABIL",
+    "SUB-MENU.RELATORIOS",
+    "FORM.DRE"
+   ]
+  },
+  {
+   "formulario": 46015,
+   "modulo": "Contabilidade",
+   "menu": "Contabilidade > Agendamento Contábil",
+   "menuEn": "Accounting > Accounting Schedule",
+   "rota": "/contabil/agendamento-contabil",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.CONTABIL",
+    "FORM.AGENDAMENTO-CONTABIL"
+   ]
+  },
+  {
+   "formulario": 48000,
+   "modulo": "Utilitários",
+   "menu": "Utilitários > Cadastro > Comanda",
+   "menuEn": "Utilities > Registration > Tab",
+   "rota": "/utilitarios/cadastro/comanda",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.UTILITARIOS",
+    "SUB-MENU.CADASTROS",
+    "FORM.COMANDA"
+   ]
+  },
+  {
+   "formulario": 48001,
+   "modulo": "Utilitários",
+   "menu": "Utilitários > Cadastro > Mesa",
+   "menuEn": "Utilities > Registration > Table",
+   "rota": "/utilitarios/cadastro/mesa",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.UTILITARIOS",
+    "SUB-MENU.CADASTROS",
+    "FORM.MESA"
+   ]
+  },
+  {
+   "formulario": 48002,
+   "modulo": "Utilitários",
+   "menu": "Utilitários > Cadastro > Atendente",
+   "menuEn": "Utilities > Registration > Attendant",
+   "rota": "/utilitarios/cadastro/atendente",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.UTILITARIOS",
+    "SUB-MENU.CADASTROS",
+    "FORM.ATENDENTE"
+   ]
+  },
+  {
+   "formulario": 5002,
+   "modulo": "Utilitários",
+   "menu": "Utilitários > Etiqueta > Modelo de Etiqueta",
+   "menuEn": "Utilities > Tag > Tag Model",
+   "rota": "/utilitarios/etiqueta/modelo-etiqueta",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.UTILITARIOS",
+    "SUB-MENU.ETIQUETA",
+    "FORM.MODELO-ETIQUETA"
+   ]
+  },
+  {
+   "formulario": 5000,
+   "modulo": "Utilitários",
+   "menu": "Utilitários > Etiqueta > Configuração",
+   "menuEn": "Utilities > Tag > Setting",
+   "rota": "/utilitarios/etiqueta/configuracao",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.UTILITARIOS",
+    "SUB-MENU.ETIQUETA",
+    "FORM.CONFIGURACAO"
+   ]
+  },
+  {
+   "formulario": 5001,
+   "modulo": "Utilitários",
+   "menu": "Utilitários > Etiqueta > Emissão",
+   "menuEn": "Utilities > Tag > Issue",
+   "rota": "/utilitarios/etiqueta/emissao",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.UTILITARIOS",
+    "SUB-MENU.ETIQUETA",
+    "FORM.EMISSAO"
+   ]
+  },
+  {
+   "formulario": 47000,
+   "modulo": "Utilitários",
+   "menu": "Utilitários > Log Transação",
+   "menuEn": "Utilities > Transaction Log",
+   "rota": "/utilitarios/log-transacao",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.UTILITARIOS",
+    "FORM.LOG-TRANSACAO"
+   ]
+  },
+  {
+   "formulario": 47001,
+   "modulo": "Utilitários",
+   "menu": "Utilitários > Log Custo Pedido",
+   "menuEn": "Utilities > Order Cost Log",
+   "rota": "/utilitarios/log-custo-pedido",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.UTILITARIOS",
+    "FORM.LOG-CUSTO-PEDIDO"
+   ]
+  },
+  {
+   "formulario": 47002,
+   "modulo": "Utilitários",
+   "menu": "Utilitários > Tarefas",
+   "menuEn": "Utilities > Tasks",
+   "rota": "/utilitarios/tasks",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.UTILITARIOS",
+    "FORM.TASKS"
+   ]
+  },
+  {
+   "formulario": 47003,
+   "modulo": "Utilitários",
+   "menu": "Utilitários > Log Custo",
+   "menuEn": "Utilities > Cost Log",
+   "rota": "/utilitarios/log-custo",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.UTILITARIOS",
+    "FORM.LOG-CUSTO"
+   ]
+  },
+  {
+   "formulario": 47005,
+   "modulo": "Utilitários",
+   "menu": "Utilitários > Central de Comunicação > Feed",
+   "menuEn": "Utilities > Communication Center > Feed",
+   "rota": "/utilitarios/central-comunicacao",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.UTILITARIOS",
+    "SUB-MENU.CENTRAL-COMUNICACAO",
+    "FORM.CENTRAL-COMUNICACAO-FEED"
+   ]
+  },
+  {
+   "formulario": 47006,
+   "modulo": "Utilitários",
+   "menu": "Utilitários > Central de Comunicação > Chat",
+   "menuEn": "Utilities > Communication Center > Chat",
+   "rota": "/utilitarios/central-comunicacao",
+   "paises": [
+    "BR",
+    "PY",
+    "US"
+   ],
+   "achados": [],
+   "chaves": [
+    "MENU.UTILITARIOS",
+    "SUB-MENU.CENTRAL-COMUNICACAO",
+    "FORM.CENTRAL-COMUNICACAO-CHAT"
+   ]
+  }
+ ]
+}

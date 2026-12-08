@@ -78,10 +78,39 @@ Os modos:
 
 | Modo | Exemplo | O que valida |
 | ---- | ------- | ------------ |
-| Task | `GEN-1400` ou `GEN-1400 GEN-1401` | todos os TCs e telas citados na(s) task(s) — uma task pode trazer vários TCs |
-| Escopo da equipe | `--escopo Compra`, `--escopo "Administrativo > Precificação, Cadastro"` | as pendências de todas as telas daquele menu |
-| Relatório inteiro | `--tudo` | as pendências de todas as telas do relatório |
-| Manual | `compra-pedido-de-compra TC-04 cortes` | exatamente o informado |
+| Task | `GEN-1400` ou `GEN-1400 GEN-1401` | todos os TCs e telas citados na(s) task(s) — uma task pode trazer vários TCs — **e** as telas que os arquivos alterados alcançam sem a task citar (regressão) |
+| Pelo diff | `--diff` | descobre sozinho as telas afetadas pelos arquivos alterados na branch e valida todas as regras nelas |
+| Escopo | `--escopo Fiscal`, `--escopo "Administrativo > Precificação, Estoque"` | qualquer módulo ou submenu do **menu do sistema** (262 telas); telas do relatório pelas pendências, as demais por todas as regras |
+| Relatório inteiro | `--tudo` | as pendências de todas as telas do relatório (`--completo`: as 262 telas do menu) |
+| Listar escopos | `--listar-escopos` | módulos e submenus disponíveis, com quantas telas cada um tem |
+| Manual | `compra-pedido-de-compra TC-04 cortes`, `/fiscal/nota/emissao TC-02` | exatamente o informado |
+
+### Quais telas validar (modo `--diff`)
+
+Para saber o que precisa ser validado antes de abrir o PR, sem rodar nada no navegador (ou peça ao Claude
+"quais telas preciso validar?"):
+
+```bash
+P=$(ls -d ~/.claude/plugins/cache/vrsoftbr-validador-layout/validador-layout-ds2/*/ | sort -V | tail -1)
+python3 -I "$P/skills/validar-layout-tc/scripts/identificar-telas.py" --repo .
+```
+
+Ele compara a branch com `origin/main` (commits, alterações não commitadas e arquivos novos), resolve as rotas do
+Angular e sobe pelos imports, templates, seletores e chaves de tradução até as telas. Saída:
+
+```
+Telas afetadas (9: 1 por mudança visual, 8 só por lógica):
+  - [VISUAL] Compra > Pedido de Compra [/compra/pedido-compra] — pendências do relatório: TC-04, cortes
+  - [só lógica] Estoque > Controle de Validade [/estoque/controle-validade]
+  ...
+```
+
+- **VISUAL**: o caminho passa por template, estilo, componente ou tradução — é o que a skill valida por padrão.
+- **só lógica**: só service/model/helper; entra com `--incluir-logica`.
+- **Impacto amplo** (ex.: mexeu no `vr-consulta-filter`, usado em ~300 telas) e **globais** (`styles.scss`,
+  `package.json` com atualização da VRUI): a skill não expande sozinha, pergunta se valida o escopo, uma amostra ou tudo.
+
+Precisa do front no ar (o script roda no container dele) ou de `node` + `node_modules` no clone.
 
 Filtros combinam com qualquer modo: `--escopo Compra TC-04 TC-08` valida só esses códigos nas telas de Compra.
 
@@ -89,8 +118,11 @@ Filtros combinam com qualquer modo: `--escopo Compra TC-04 TC-08` valida só ess
 `--completo` passa a rodar todos os códigos ativos (pega regressão) e todos os cortes da severidade pedida
 (`--severidade Crítica,Alta,Média,Baixa`).
 
-**Relatório de outra equipe**: `--relatorio ~/Downloads/relatorio-<equipe>.html` (ou o `.json` já extraído).
-O plugin traz embutido o relatório Genesis (Administrativo, Cadastro e Compra).
+**Telas fora do relatório**: o plugin conhece as 262 telas do menu, de todos os módulos. Tela que o relatório não
+analisou é validada do zero (todas as regras + varredura de cortes), sem comparação com "antes".
+
+**Relatório de outra equipe**: `--relatorio ~/Downloads/relatorio-<equipe>.html` (ou o `.json` já extraído) dá às telas
+daquele relatório o "antes" e as pendências. O plugin traz embutido o relatório Genesis (Administrativo, Cadastro e Compra).
 
 O resultado vai para `~/validacao-layout/<data>-<task|escopo|tudo>.md`, gravado a cada agente concluído: se a
 sessão cair, rode o mesmo comando e ele continua de onde parou. Na conversa aparece só o resumo.
@@ -124,6 +156,11 @@ Sem agente por estarem desconsiderados (alinhados na documentação do layout): 
 TC-18 e TC-19 são desconsiderados em telas com árvore (`datatable-tree`).
 
 ## Manutenção
+
+- **Menu mudou** (tela nova, rota nova): regere o catálogo a partir da `origin/main` do VRMasterAPIUsuario, com o
+  front do VRSuper no ar:
+  `skills/validar-layout-tc/scripts/menu/gerar-menu.sh <clone VRMasterAPIUsuario> <clone VRSuper>`
+  (não altera os clones; baixa a versão do `vrl-enum` que a API usa).
 
 - **Relatório novo**: copie o HTML para `skills/validar-layout-tc/reference/relatorio-genesis.html` e regere os dados:
   `python3 -I skills/validar-layout-tc/scripts/extrair-achados.py skills/validar-layout-tc/reference/relatorio-genesis.html skills/validar-layout-tc/reference/achados.json`

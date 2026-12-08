@@ -1,7 +1,7 @@
 ---
 name: validar-layout-tc
-description: Valida localmente (localhost:4200) as correções de layout do VRSuper contra o relatório de validação de layout (códigos TC-xx do "Layout Tela de Consulta — DS 2.0" e cortes/visibilidade). Funciona por task do Jira, por escopo da equipe (menu/módulo, ex. "Compra") ou pelo relatório inteiro, inclusive com o relatório de outra equipe; roda um agente validador por código (validador-tc-01 … validador-tc-19, validador-cortes) e consolida APROVADO/REPROVADO/REGRESSAO por tela. Use quando o dev pedir "validar a task X de layout", "validar o escopo de Compra", "validar tudo do relatório da minha equipe", "validar TC-04 na tela Y".
-argument-hint: "<CHAVE-JIRA> | --escopo <menu> | --tudo | <tela> <TC-xx...>  [--relatorio <html|json>] [--completo] [--base <url>]"
+description: Valida localmente (localhost:4200) as telas do VRSuper no padrão "Layout Tela de Consulta — DS 2.0" (códigos TC-xx) e cortes/visibilidade, comparando com o relatório de layout quando a tela está nele. Funciona por task do Jira, pelos arquivos alterados na branch (descobre sozinho quais telas validar), por escopo de qualquer módulo/submenu do menu do sistema ou pelo relatório inteiro; roda um agente validador por código (validador-tc-01 … validador-tc-19, validador-cortes) e consolida APROVADO/REPROVADO/REGRESSAO por tela. Use quando o dev pedir "validar a task X de layout", "validar o que mudei na branch", "quais telas preciso validar", "validar o escopo de Fiscal", "validar TC-04 na tela Y".
+argument-hint: "<CHAVE-JIRA> | --diff [--base-git <ref>] | --escopo <menu> | --tudo | --listar-escopos | <tela> <TC-xx...>  [--relatorio <html|json>] [--completo] [--incluir-logica] [--base <url>]"
 ---
 
 # Validar correção de layout (TC-xx)
@@ -16,10 +16,12 @@ Somente leitura no código e no Jira. O único arquivo gravado é o relatório d
 
 | Modo | Exemplo | O que entra no plano |
 | ---- | ------- | -------------------- |
-| Task | `GEN-1400` (ou várias: `GEN-1400 GEN-1401`) | telas e códigos citados na(s) task(s) — quantos TCs ela trouxer |
-| Escopo | `--escopo Compra`, `--escopo "Administrativo > Precificação"` | telas cujo `menu` começa com o texto (sem diferenciar maiúsculas e acentos); também aceita lista separada por vírgula |
-| Tudo | `--tudo` | todas as telas do relatório |
-| Manual | `compra-pedido-de-compra TC-04 cortes` | exatamente o informado |
+| Task | `GEN-1400` (ou várias: `GEN-1400 GEN-1401`) | telas e códigos citados na(s) task(s) — quantos TCs ela trouxer — **mais** as telas que o diff da branch toca e a task não citou (regressão) |
+| Diff | `--diff`, `--diff --base-git origin/release` | as telas que os arquivos alterados na branch alcançam (seção "Telas pelo diff") |
+| Escopo | `--escopo Fiscal`, `--escopo "Administrativo > Precificação, Estoque"` | telas do **menu do sistema** (`reference/menu.json`) cujo caminho começa com o texto (sem diferenciar maiúsculas e acentos) |
+| Tudo | `--tudo` | todas as telas do relatório; com `--completo`, todas as 262 telas do menu |
+| Listar | `--listar-escopos` | só imprime os módulos e submenus disponíveis, com a contagem de telas e quantas estão no relatório |
+| Manual | `compra-pedido-de-compra TC-04 cortes`, `/fiscal/nota/emissao TC-02` | exatamente o informado (id do relatório, nome do menu ou rota) |
 
 Os modos podem ser combinados com filtros de código: `--escopo Compra TC-04 TC-08` valida só esses códigos nas
 telas de Compra.
@@ -37,6 +39,38 @@ Opções:
   (`https://super-stag.vrsoft.com.br`). Padrão `http://localhost:4200`. No stag mede-se o que está publicado, não
   a branch; a pré-checagem pula clone/diff/docker e só confere a sessão; avise isso no relatório.
 
+### Telas: menu do sistema × relatório
+
+- `reference/menu.json` tem **todas as telas do menu** (262, de todos os módulos: Administrativo, Cadastro, Compra,
+  Configuração, Contabilidade, CRM, Estoque, Financeiro, Fiscal, Integração, Logística, Operação, PDV, Tributos,
+  Utilitários…), com caminho em pt-BR e en-US, rota, formulário, países e o `id` no relatório quando houver. É gerado
+  da árvore de menu do VRMasterAPIUsuario (`scripts/menu/gerar-menu.sh`).
+- `reference/achados.json` tem só as telas que o relatório analisou (o Genesis embutido: 54).
+- Tela **com** relatório: tem "antes" e pendências (abaixo).
+- Tela **sem** relatório: não há "antes". Por padrão roda **todos os TCs ativos** + `validador-cortes` em modo
+  varredura, e o veredito diz se ela cumpre o padrão agora (`APROVADO`/`REPROVADO`, com `ANTES: sem relatório`).
+- As regras TC são de **tela de consulta**. Tela do menu que não é consulta (formulário, calendário, árvore,
+  dashboard) recebe `NAO_APLICA` dos TCs; o `validador-cortes` vale para qualquer tela.
+- Para listar escopos: `python3 -I -c "import json,collections;m=json.load(open('<SKILL_DIR>/reference/menu.json'))['telas'];c=collections.Counter(t['menu'].rsplit(' > ',1)[0] if t['menu'].count(' > ')>=1 else t['menu'] for t in m);[print(f'{n:4} {k}') for k,n in sorted(c.items())]"`
+
+### Telas pelo diff (`--diff` e modo Task)
+
+`python3 -I <SKILL_DIR>/scripts/identificar-telas.py --repo <clone> [--base <ref>] --saida <tmp>/telas.json`
+
+- Base padrão: merge-base da branch com `origin/main`. Entram commits da branch, alterações não commitadas e
+  arquivos novos.
+- O script resolve a árvore de rotas do Angular (`app.routes.ts` → `loadChildren`/`loadComponent`/`component`/
+  `children`/`getPageRoutes`) com o parser do TypeScript e sobe o grafo reverso de cada arquivo alterado: imports,
+  dono do template/estilo e uso de seletor/pipe nos templates. Chaves de tradução alteradas viram telas pelos
+  arquivos que usam a chave. Roda no container do front que monta o clone (ou no node do host). ~7 s.
+- Cada tela sai como `VISUAL` (template, estilo, componente, diretiva, pipe ou tradução no caminho) ou
+  `só lógica` (só service/model/interface/helper). **Padrão: valida as VISUAIS**; `--incluir-logica` inclui as outras.
+- **Impacto amplo** (arquivo compartilhado que alcança mais de 25 telas, ex. `vr-consulta-filter`, base de consulta)
+  e **arquivos globais** (`styles.scss`, `angular.json`, `package.json` — atualização da VRUI —, `pages/scss/`):
+  não expanda sozinho. Mostre ao dev e ofereça: validar o escopo do módulo da task, uma amostra (as telas do
+  relatório com pendência ligada à mudança) ou `--tudo`.
+- Arquivo de código sem tela alcançável aparece em `semTela` (service sem uso, teste, código morto): só informe.
+
 ### O que é "pendência" (padrão dos modos Escopo e Tudo)
 
 Para cada tela do plano:
@@ -45,7 +79,8 @@ Para cada tela do plano:
 - os cortes nas severidades pedidas com `local` = `ok` ou `par` (confirmados no Super local). Os de `local`
   `dad`/`enc`/`nao` entram só com `--completo`.
 
-Tela sem nenhuma pendência fica fora do plano (com `--completo` ela entra, para checar regressão).
+Tela do relatório sem nenhuma pendência fica fora do plano (com `--completo` ela entra, para checar regressão).
+Tela fora do relatório entra sempre no Escopo (é o único jeito de saber se cumpre o padrão).
 No relatório Genesis embutido, isso dá 10 TCs fora do padrão em 10 telas e 37 cortes Crítica/Alta confirmados em
 25 telas.
 
@@ -99,8 +134,17 @@ desconsiderada (`desconsiderada: true`), siga o relatório.
        relatório não tinha);
      - cortes citados sem detalhe → `validador-cortes` em todas as telas citadas;
      - subtarefas contam como parte da task (somam códigos e telas).
+     Depois rode o `identificar-telas.py` (seção "Telas pelo diff"; no stag, pule): telas **VISUAIS** do diff que a
+     task não citou entram no plano como **regressão** (`--completo` nelas: todos os TCs ativos + cortes); tela
+     citada pela task que o diff **não** alcança vira aviso ("a task cita X, mas nenhum arquivo alterado chega
+     nela — correção em outro lugar?").
      Mostre os pares montados no plano (passo 4) para o dev conferir antes de rodar.
-   - Escopo/Tudo: filtre as telas pelo `menu` e calcule as pendências (seção acima).
+   - Diff: rode o `identificar-telas.py`. Em cada tela VISUAL: pendências do relatório + todos os TCs ativos
+     (mudou a tela, qualquer regra pode ter quebrado) + `validador-cortes`. Telas "só lógica" só com
+     `--incluir-logica`. Impacto amplo/global: pergunte (seção acima).
+   - Escopo: filtre as telas do `menu.json` pelo caminho; nas que estão no relatório, calcule as pendências; nas
+     que não estão, todos os TCs ativos + cortes em varredura.
+   - Tudo: as telas do relatório (pendências); com `--completo`, as 262 do menu.
    - Resolva cada tela no `achados.json` por `id`, `titulo`, `menu` ou `url`. Tela fora do relatório: valide pela
      rota informada e diga que não há "antes".
    - Tela com `erro` no relatório (ex.: rota 404): não chama agente; registre como "rota quebrada no relatório" e
@@ -112,7 +156,8 @@ desconsiderada (`desconsiderada: true`), siga o relatório.
    Mande **no máximo 5 telas por chamada** (lotes maiores estouram o contexto do agente); mais que isso, divida em
    várias chamadas do mesmo agente. Prompt:
    `SKILL_DIR: <caminho>. ACHADOS: <caminho, se não for o embutido>. REPO: <clone>. Base: <url>. Telas: <ids e rotas>. Task: <chave ou "escopo <x>">. O que se espera para <código>: <trecho da task ou "corrigir a pendência do relatório">.`
-   Para `validador-cortes`, informe também as severidades e se entram os achados `dad`/`enc`.
+   Para `validador-cortes`, informe também as severidades e se entram os achados `dad`/`enc`. Para tela sem
+   relatório, diga `SEM RELATORIO: varredura` e a rota do menu (o agente mede a tela inteira nos 4 zooms).
    **Nunca em paralelo**: todos usam o mesmo navegador do Playwright e redimensionam o viewport.
 6. **Gravar o progresso** depois de **cada** chamada de agente (o passo 8 é o mesmo arquivo), para não perder a
    rodada se a sessão cair. Ao retomar uma rodada, leia o arquivo e pule as combinações tela × código que já
@@ -121,6 +166,8 @@ desconsiderada (`desconsiderada: true`), siga o relatório.
    `~/validacao-layout/evidencias/` e use esse caminho no relatório.
 8. **Relatório de resultado**: `~/validacao-layout/<AAAA-MM-DD>-<task|escopo|tudo>.md`, com:
    - cabeçalho: branch, commit (`git rev-parse --short HEAD`), relatório de origem, modo e filtros;
+   - no modo Diff/Task: as telas que o diff alcançou, por arquivo (VISUAL/só lógica), os de impacto amplo e os
+     globais;
    - resumo por veredito (contagem, incluindo FALSO_POSITIVO) e por tela;
    - tabela `Tela | Código | Antes | Veredito | Evidência`, com REGRESSAO e REPROVADO no topo;
    - inconclusivos com o que falta para fechar cada um;

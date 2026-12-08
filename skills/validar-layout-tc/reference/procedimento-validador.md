@@ -22,7 +22,13 @@ resposta, para que todos meçam da mesma forma que o relatório original.
    se não vier, `<SKILL_DIR>/reference/achados.json` e localize a tela pelo `id`
    ou pelo `url` (o `url` do relatório é o caminho do stag; o mesmo caminho vale no local).
 2. Anote, para o seu código: `status`, `regra`, `evidencia` e se é `desconsiderada`.
-3. Se `desconsiderada: true`, responda `DESCONSIDERADA` sem abrir o navegador
+3. **Tela fora do relatório** (nenhum `id` em `achados.json`; vem pela rota do menu, `<SKILL_DIR>/reference/menu.json`):
+   não há "antes". Escreva `ANTES: sem relatório` e julgue só pela regra: cumpre → `APROVADO`, não cumpre →
+   `REPROVADO` (nunca `REGRESSAO`, que exige um "antes" OK).
+4. **Tela que não é de consulta** (sem barra de filtros + grade de resultados: formulário de cadastro, calendário,
+   árvore, dashboard, tela de parâmetros): os TCs não se aplicam → `NAO_APLICA` com o motivo. A rota do menu pode
+   cair na consulta (`/<rota>/consulta`) por redirecionamento: julgue a tela onde ela cair.
+5. Se `desconsiderada: true`, responda `DESCONSIDERADA` sem abrir o navegador
    (TC-06, 07, 11, 12, 15, 16, 17 e 20 foram alinhadas na documentação do layout;
    TC-18 e TC-19 são desconsideradas em telas com `datatable-tree`).
 

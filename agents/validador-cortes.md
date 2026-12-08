@@ -28,7 +28,13 @@ que vier como `ACHADOS:` no prompt ou, sem ele, em `<SKILL_DIR>/reference/achado
      Média sem tooltip (ex.: "Margem Custo Comum" no cabeçalho agrupado) precisa de tooltip ou caber.
    - **Componente some neste zoom** com texto "fechar notificação": é o X de um toast transitório. Sem toast
      aberto → `FALSO_POSITIVO`; com toast aberto e X 0% cortado → OK (procedimento, seção 5c).
-4. Fora da lista: passe uma vez `medir-corte.js` com `SELETOR` = `button, input, [role=combobox]` no zoom 100% e
+4. **Tela sem relatório** (`SEM RELATORIO: varredura` no prompt, ou tela sem `id` no `achados.json`): não há lista.
+   Nos 4 zooms, rode o `medir-corte.js` com `SELETOR` =
+   `button, input, [role=combobox], .consulta-toolbar vrc-button, datatable-header-cell, label, .vrc-tab, h1, h2`
+   e relate cada controle com `pctCortado` > 0 (ignore borda/sombra de 1–2 px e o que está em 5c do procedimento).
+   Colunas de grade além da largura com rolagem horizontal da própria grade não são defeito. Veredito: APROVADO se
+   nenhum controle da tela ficou cortado; REPROVADO com a lista por zoom, senão.
+5. Fora da lista (tela com relatório): passe uma vez `medir-corte.js` com `SELETOR` = `button, input, [role=combobox]` no zoom 100% e
    relate qualquer controle novo com `pctCortado` > 20 como possível REGRESSAO.
 
 ## Resposta

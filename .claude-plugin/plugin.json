@@ -1,7 +1,7 @@
 {
   "name": "validador-layout-ds2",
-  "version": "1.1.1",
-  "description": "Valida localmente, no VRSuper, as correções do relatório de layout Genesis: um agente por código TC do 'Layout Tela de Consulta — DS 2.0' e um para cortes/visibilidade, orquestrados pela skill validar-layout-tc.",
+  "version": "1.2.0",
+  "description": "Valida localmente, no VRSuper, as correções do relatório de layout Genesis: um agente por código TC do 'Layout Tela de Consulta — DS 2.0' e um para cortes/visibilidade, orquestrados pela skill validar-layout-tc; conhece todas as telas do menu e descobre pelo diff quais telas validar.",
   "author": { "name": "VR Software" },
   "repository": "https://github.com/savioar4ujo/validador-layout-ds2",
   "keywords": ["vrsuper", "layout", "ds2", "qa", "playwright"]
